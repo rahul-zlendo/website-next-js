@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
     Home,
     TreePine,
@@ -13,7 +14,9 @@ import {
     Layers,
     History,
     Heart,
-    Box
+    Box,
+    Info,
+    Compass
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SIGNUP_URL } from '@/lib/constants/urls';
@@ -21,6 +24,7 @@ import { urlFor } from '@/lib/sanity/image';
 
 interface InteriorsExteriorsClientProps {
     cms: any;
+    country?: string;
     resolvedStates: string[];
     resolvedDetails: Record<string, any>;
     resolvedInteriorCards: any[];
@@ -31,6 +35,7 @@ interface InteriorsExteriorsClientProps {
 
 export default function InteriorsExteriorsClient({
     cms,
+    country = 'in',
     resolvedStates,
     resolvedDetails,
     resolvedInteriorCards,
@@ -39,13 +44,20 @@ export default function InteriorsExteriorsClient({
     resolvedFaqs
 }: InteriorsExteriorsClientProps) {
     const [selectedState, setSelectedState] = useState(resolvedStates[0] || 'Tamil Nadu');
-    const [activeFaq, setActiveFaq] = useState<number | null>(null);
+    const [activeFaq, setActiveFaq] = useState<number | null>(0);
+
+    const isGlobal = country === 'global';
+    const basePath = isGlobal ? '' : `/${country}`;
+    const plansPath = `${basePath}/plans`;
+    const vastuPath = `${basePath}/products/vastu`;
 
     const details = resolvedDetails[selectedState] || {
-        climateTitle: 'Climate Aware',
-        climateDesc: 'Loading regional details...',
-        cultureTitle: 'Culturally-Rich',
-        cultureDesc: 'Loading regional details...'
+        climateTitle: 'Regional Climate Cues',
+        climateDesc: 'Curated layout and roof profile suggestions tailored for this region.',
+        cultureTitle: 'Cultural Presets',
+        cultureDesc: 'Optional room and entry layout cues inspired by local residential architecture.',
+        materials: 'Natural stone cladding, timber joinery accents, and exterior finish palettes.',
+        landscaping: 'Regional courtyard foliage, stone walkways, and perimeter planter layouts.'
     };
 
     return (
@@ -60,41 +72,53 @@ export default function InteriorsExteriorsClient({
                                 initial={{ opacity: 0, x: -30 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.6 }}
-                                className="space-y-8"
+                                className="space-y-7"
                             >
                                 <motion.div
                                     initial={{ opacity: 0, y: 30 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.8, ease: "easeOut" }}
-                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/5 shadow-sm mb-8"
+                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/5 shadow-sm mb-4"
                                 >
                                     <Sparkles className="w-4 h-4 text-zlendo-teal animate-pulse" />
-                                    <span className="text-xs font-black uppercase tracking-widest text-zlendo-grey-dark">{cms?.heroBadge || 'Region-Aware Design Platform'}</span>
+                                    <span className="text-xs font-black uppercase tracking-widest text-zlendo-grey-dark">{cms?.heroBadge || 'Region-Aware 3D Design Platform'}</span>
                                 </motion.div>
 
-                                <h1 className="text-[28px] md:text-[42px] lg:text-[56px] font-black text-zlendo-grey-dark leading-[1.1]">
-                                    {cms?.heroTitle || 'Indian Homes.'}<br />
-                                    <span className="text-zlendo-teal">{cms?.heroTitleHighlight || 'Indian Lifestyles.'}</span><br />
-                                    {cms?.heroTitleAfter || 'Designed Smarter.'}
+                                <h1 className="text-[28px] md:text-[42px] lg:text-[52px] font-black text-zlendo-grey-dark leading-[1.1]">
+                                    {cms?.heroTitle || 'Interior & Exterior Design Software'}{' '}
+                                    <span className="text-zlendo-teal">{cms?.heroTitleHighlight || 'for Indian Homes.'}</span>
+                                    {cms?.heroTitleAfter ? (
+                                        <>
+                                            <br />
+                                            {cms.heroTitleAfter}
+                                        </>
+                                    ) : null}
                                 </h1>
 
                                 <p className="text-xl text-zlendo-grey-medium font-medium leading-relaxed max-w-xl">
-                                    {cms?.heroDesc || 'More than just decoration. Experience design intelligence that respects your culture, climate, and religious preferences across every state in India.'}
+                                    {cms?.heroDesc || 'Indian Homes. Indian Lifestyles — designed in one unified 3D environment. Coordinate room interiors, exterior elevations, and curated state-level material presets tailored to your preferences.'}
                                 </p>
 
-                                <div className="flex flex-col sm:flex-row gap-4">
-                                    <a
-                                        href={SIGNUP_URL}
-                                        className="px-8 py-4 bg-zlendo-teal text-white rounded-xl font-black text-lg shadow-xl shadow-zlendo-teal/20 hover:scale-105 transition-all flex items-center justify-center gap-2 text-center"
-                                    >
-                                        {cms?.heroPrimaryCtaLabel || 'Design My Home'} <ChevronRight className="w-5 h-5" />
-                                    </a>
-                                    <a
-                                        href={SIGNUP_URL}
-                                        className="px-8 py-4 bg-white text-zlendo-grey-dark border border-slate-200 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all text-center"
-                                    >
-                                        {cms?.heroSecondaryCtaLabel || 'Explore Local Styles'}
-                                    </a>
+                                <div className="space-y-3">
+                                    <div className="flex flex-col sm:flex-row gap-4">
+                                        <a
+                                            href={SIGNUP_URL}
+                                            className="px-8 py-4 bg-zlendo-teal text-white rounded-xl font-black text-lg shadow-xl shadow-zlendo-teal/20 hover:scale-105 transition-all flex items-center justify-center gap-2 text-center"
+                                        >
+                                            {cms?.heroPrimaryCtaLabel || 'Start 14-Day Free Trial'} <ChevronRight className="w-5 h-5" />
+                                        </a>
+                                        <Link
+                                            href={plansPath}
+                                            className="px-8 py-4 bg-white text-zlendo-grey-dark border border-slate-200 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all text-center"
+                                        >
+                                            {cms?.heroSecondaryCtaLabel || 'View Plans & Limits'}
+                                        </Link>
+                                    </div>
+                                    <p className="text-xs font-bold text-slate-500">
+                                        {isGlobal
+                                            ? '14-day free trial · 1 active project preview · No credit card required. Paid plans from $19/mo.'
+                                            : '14-day free trial · 1 active project preview · No credit card required. Paid India plans start at ₹499/mo.'}
+                                    </p>
                                 </div>
                             </motion.div>
 
@@ -107,26 +131,26 @@ export default function InteriorsExteriorsClient({
                                 <div className="rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] md:aspect-square">
                                     <img
                                         src={urlFor(cms?.heroImage).url() || "/assets/interior-exterior/hero-interiors.webp"}
-                                        alt={cms?.heroImage?.alt || "Modern Indian Interior"}
+                                        alt={cms?.heroImage?.alt || "Modern Indian Residence Interior & Outdoor Transition"}
                                         className="w-full h-full object-cover"
                                     />
                                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8">
                                         <div className="flex items-center gap-3 text-white mb-2">
                                             <MapPin className="w-5 h-5 text-zlendo-orange" />
-                                            <span className="font-bold">{cms?.heroImage?.caption || 'Kerala-Style Sustainable Villa'}</span>
+                                            <span className="font-bold">{cms?.heroImage?.caption || 'Kerala-Inspired Courtyard Villa'}</span>
                                         </div>
-                                        <p className="text-white/80 text-sm font-medium">{cms?.heroImage?.subcaption || 'Auto-suggested for coastal climates and traditional aesthetics.'}</p>
+                                        <p className="text-white/80 text-sm font-medium">{cms?.heroImage?.subcaption || 'Curated regional textures paired with pitched monsoon roof styling.'}</p>
                                     </div>
                                 </div>
-                                <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-3xl shadow-xl border border-slate-100 hidden md:block max-w-[240px]">
+                                <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-3xl shadow-xl border border-slate-100 hidden md:block max-w-[260px]">
                                     <div className="flex gap-4 items-center mb-3">
                                         <div className="w-10 h-10 rounded-full bg-zlendo-teal/10 flex items-center justify-center text-zlendo-teal">
                                             <Heart className="w-5 h-5" />
                                         </div>
-                                        <div className="font-black text-zlendo-grey-dark">Culture-Ready</div>
+                                        <div className="font-black text-zlendo-grey-dark">Optional Cultural Inputs</div>
                                     </div>
                                     <p className="text-xs text-zlendo-grey-medium font-medium leading-relaxed">
-                                        Vastu-aware layouts with dedicated Pooja spaces integrated from day one.
+                                        Add optional Pooja alcoves and traditional courtyard presets tailored to your layout preferences.
                                     </p>
                                 </div>
                             </motion.div>
@@ -202,7 +226,7 @@ export default function InteriorsExteriorsClient({
                                 <span className="text-zlendo-orange">{cms?.exteriorTitleHighlight || 'That Impresses.'}</span>
                             </h2>
                             <p className="text-xl text-zlendo-grey-medium font-medium leading-relaxed">
-                                {cms?.exteriorDesc || 'From compound walls that secure your sanctuary to modern gates and climate-responsive elevation cladding. We design for durability and appearance.'}
+                                {cms?.exteriorDesc || 'From compound walls that secure your sanctuary to modern gates and region-inspired elevation cladding. Preview finishes for durability and appearance before site execution.'}
                             </p>
 
                             <div className="grid grid-cols-2 gap-x-8 gap-y-6">
@@ -225,6 +249,73 @@ export default function InteriorsExteriorsClient({
                                     </div>
                                 ))}
                             </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* 3.5. COORDINATED INDIAN PROPERTY WORKFLOW EXAMPLE (P10-07) */}
+                <section className="py-16 bg-slate-50 border-y border-slate-200/70">
+                    <div className="container-custom px-4 max-w-6xl mx-auto">
+                        <div className="text-center max-w-3xl mx-auto mb-12">
+                            <span className="text-xs font-black uppercase tracking-widest text-zlendo-teal mb-2 block">
+                                Unified 3BHK Residence · Same Footprint, Three Views
+                            </span>
+                            <h2 className="text-3xl md:text-4xl font-black text-zlendo-grey-dark mb-4">
+                                One Home Project. Synchronized Inside &amp; Out.
+                            </h2>
+                            <p className="text-base md:text-lg text-zlendo-grey-medium font-medium">
+                                See how one editable 3BHK residence model connects interior living spaces, compound elevations, and courtyard landscaping—wall or opening edits stay synced across every view.
+                            </p>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-6">
+                            {[
+                                {
+                                    step: '01 · Interior Living & Pooja Flow',
+                                    title: 'Living Room & Terrace Opening',
+                                    img: '/assets/interior-exterior/hero-interiors.webp',
+                                    alt: 'Indian 3BHK living room interior opening out toward terrace',
+                                    desc: 'Full-height sliding glass doors, warm timber trim, and recessed interior downlights synced to the exterior structure.'
+                                },
+                                {
+                                    step: '02 · Exterior Elevation & Gate',
+                                    title: 'Front Facade & Compound Entry',
+                                    img: '/assets/interior-exterior/exterior-1.webp',
+                                    alt: 'Coordinated modern residential facade and exterior cladding elevation',
+                                    desc: 'Identical floor plan geometry rendered outdoors with stone cladding, shaded balcony eaves, and exterior fixtures.'
+                                },
+                                {
+                                    step: '03 · Courtyard & Garden Path',
+                                    title: 'Courtyard Seating & Landscaping',
+                                    img: '/assets/interior-exterior/courtyard-zen.webp',
+                                    alt: 'Coordinated residential courtyard garden with stone path and planters',
+                                    desc: 'Climate-matched greenery, stone pavers, and outdoor seating positioned directly around the same residential boundary.'
+                                }
+                            ].map((view, idx) => (
+                                <div key={idx} className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                                    <div>
+                                        <div className="aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-slate-100">
+                                            <img
+                                                src={view.img}
+                                                alt={view.alt}
+                                                className="w-full h-full object-cover"
+                                                loading="lazy"
+                                            />
+                                        </div>
+                                        <span className="text-[11px] font-black uppercase tracking-wider text-zlendo-teal block mb-1">
+                                            {view.step}
+                                        </span>
+                                        <h3 className="text-lg font-black text-zlendo-grey-dark mb-1.5">{view.title}</h3>
+                                        <p className="text-sm text-zlendo-grey-medium font-medium leading-relaxed">
+                                            {view.desc}
+                                        </p>
+                                    </div>
+                                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400">
+                                        <span>Shared 3D footprint</span>
+                                        <span className="text-emerald-600">Editable layers</span>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </section>
@@ -269,31 +360,34 @@ export default function InteriorsExteriorsClient({
                 {/* 5. STATE-BASED CUSTOMIZATION */}
                 <section className="py-20 px-4">
                     <div className="container-custom">
-                        <div className="bg-zlendo-grey-dark rounded-[3rem] p-12 md:p-20 text-white relative overflow-hidden">
+                        <div className="bg-zlendo-grey-dark rounded-[3rem] p-10 md:p-16 text-white relative overflow-hidden">
                             {/* Decorative Background */}
                             <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-zlendo-teal/10 to-transparent pointer-events-none" />
 
-                            <div className="grid lg:grid-cols-2 gap-16 items-center relative z-10">
-                                <div className="space-y-8">
+                            <div className="grid lg:grid-cols-12 gap-12 items-start relative z-10">
+                                <div className="lg:col-span-5 space-y-6">
                                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-zlendo-teal/20 text-zlendo-teal font-bold text-xs uppercase">
                                         <MapPin className="w-4 h-4" />
-                                        <span>{cms?.regionalBadge || 'Regional Specialization'}</span>
+                                        <span>{cms?.regionalBadge || 'Curated Regional Presets'}</span>
                                     </div>
-                                    <h2 className="text-4xl md:text-5xl font-black leading-tight font-nunito">
-                                        {cms?.regionalTitle || 'Designs as Diverse'} <br />
-                                        <span className="text-zlendo-teal">{cms?.regionalTitleHighlight || 'as India Itself.'}</span>
+                                    <h2 className="text-3xl md:text-5xl font-black leading-tight font-nunito">
+                                        {cms?.regionalTitle || 'See What Changes'} <br />
+                                        <span className="text-zlendo-teal">{cms?.regionalTitleHighlight || 'By State Preset.'}</span>
                                     </h2>
-                                    <p className="text-xl text-slate-400 font-medium leading-relaxed">
-                                        {cms?.regionalDesc || "Select your state and watch the platform adapt. From Kerala's sloped roofs to Rajasthani courtyards and Metro city minimalism."}
+                                    <p className="text-lg text-slate-300 font-medium leading-relaxed">
+                                        {cms?.regionalDesc || 'Select one of 10 curated Indian states below to inspect how suggested facade cues, regional finishes, and courtyard plant packs update for your design preview.'}
                                     </p>
 
-                                    <div className="space-y-4">
-                                        <label className="text-sm font-black uppercase tracking-widest text-white/40">Select Your Region</label>
+                                    <div className="space-y-3">
+                                        <label htmlFor="state-preset-select" className="text-xs font-black uppercase tracking-widest text-white/50 block">
+                                            Select Your State Preset ({resolvedStates.length} Supported)
+                                        </label>
                                         <div className="relative group">
                                             <select
+                                                id="state-preset-select"
                                                 value={selectedState}
                                                 onChange={(e) => setSelectedState(e.target.value)}
-                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-lg font-bold appearance-none hover:bg-white/10 transition-colors cursor-pointer outline-none focus:border-zlendo-teal"
+                                                className="w-full bg-white/10 border border-white/15 rounded-2xl px-6 py-4 text-lg font-bold appearance-none hover:bg-white/15 transition-colors cursor-pointer outline-none focus:border-zlendo-teal"
                                             >
                                                 {resolvedStates.map(state => (
                                                     <option key={state} value={state} className="bg-zlendo-grey-dark text-white">{state}</option>
@@ -305,54 +399,59 @@ export default function InteriorsExteriorsClient({
                                         </div>
                                     </div>
 
-                                    <div className="grid grid-cols-2 gap-6 pt-4">
-                                        <AnimatePresence mode="wait">
-                                            <motion.div
-                                                key={`${selectedState}-climate`}
-                                                initial={{ opacity: 0, scale: 0.95 }}
-                                                animate={{ opacity: 1, scale: 1 }}
-                                                exit={{ opacity: 0, scale: 0.95 }}
-                                                className="p-4 rounded-2xl bg-white/5 border border-white/10"
-                                            >
-                                                <h4 className="font-black text-zlendo-teal mb-1">{details.climateTitle}</h4>
-                                                <p className="text-xs text-slate-400 font-medium">{details.climateDesc}</p>
-                                            </motion.div>
-                                        </AnimatePresence>
-                                        <AnimatePresence mode="wait">
-                                            <motion.div
-                                                key={`${selectedState}-culture`}
-                                                initial={{ opacity: 0, scale: 0.95 }}
-                                                animate={{ opacity: 1, scale: 1 }}
-                                                exit={{ opacity: 0, scale: 0.95 }}
-                                                className="p-4 rounded-2xl bg-white/5 border border-white/10"
-                                            >
-                                                <h4 className="font-black text-zlendo-teal mb-1">{details.cultureTitle}</h4>
-                                                <p className="text-xs text-slate-400 font-medium">{details.cultureDesc}</p>
-                                            </motion.div>
-                                        </AnimatePresence>
+                                    <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/20 text-xs text-amber-100 leading-relaxed">
+                                        <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                                        <div>
+                                            <strong className="text-white">Curated Presets vs. Automated Adaptation:</strong> Switching a state updates suggested material palettes, roof profiles, and vegetation packs—it does not perform automated municipal bylaw or structural code verification. Projects outside these {resolvedStates.length} curated states can manually select from our full 10,000+ material and landscape library.
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div className="space-y-4">
-                                        <div className="bg-white/5 rounded-3xl p-6 border border-white/10 hover:border-zlendo-teal/50 transition-colors">
-                                            <h5 className="font-black text-white text-lg mb-2">South Indian</h5>
-                                            <p className="text-xs text-slate-400 font-medium">Focus on wood, ventilation, and traditional courtyards.</p>
-                                        </div>
-                                        <div className="bg-white/5 rounded-3xl p-6 border border-white/10 hover:border-zlendo-teal/50 transition-colors">
-                                            <h5 className="font-black text-white text-lg mb-2">North Indian</h5>
-                                            <p className="text-xs text-slate-400 font-medium">Expansive open spaces and majestic elevations.</p>
-                                        </div>
-                                    </div>
-                                    <div className="space-y-4 pt-12">
-                                        <div className="bg-white/5 rounded-3xl p-6 border border-white/10 hover:border-zlendo-teal/50 transition-colors">
-                                            <h5 className="font-black text-white text-lg mb-2">Modern Metro</h5>
-                                            <p className="text-xs text-slate-400 font-medium">Sleek, space-saving designs for city apartments.</p>
-                                        </div>
-                                        <div className="bg-white/5 rounded-3xl p-6 border border-white/10 hover:border-zlendo-teal/50 transition-colors">
-                                            <h5 className="font-black text-white text-lg mb-2">Coastal Style</h5>
-                                            <p className="text-xs text-slate-400 font-medium">Corrosion-resistant materials and airy floor plans.</p>
-                                        </div>
+                                <div className="lg:col-span-7 space-y-4">
+                                    <AnimatePresence mode="wait">
+                                        <motion.div
+                                            key={selectedState}
+                                            initial={{ opacity: 0, y: 8 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -8 }}
+                                            transition={{ duration: 0.2 }}
+                                            className="grid sm:grid-cols-2 gap-4"
+                                        >
+                                            <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
+                                                <span className="text-[11px] font-black uppercase tracking-wider text-zlendo-teal block mb-1.5">
+                                                    Architecture &amp; Roof Cues
+                                                </span>
+                                                <h4 className="font-black text-white text-lg mb-2">{details.climateTitle}</h4>
+                                                <p className="text-sm text-slate-300 font-medium leading-relaxed">{details.climateDesc}</p>
+                                            </div>
+                                            <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
+                                                <span className="text-[11px] font-black uppercase tracking-wider text-zlendo-orange block mb-1.5">
+                                                    Optional Spatial Tradition
+                                                </span>
+                                                <h4 className="font-black text-white text-lg mb-2">{details.cultureTitle}</h4>
+                                                <p className="text-sm text-slate-300 font-medium leading-relaxed">{details.cultureDesc}</p>
+                                            </div>
+                                            <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
+                                                <span className="text-[11px] font-black uppercase tracking-wider text-sky-400 block mb-1.5">
+                                                    Suggested Material Palette ({selectedState})
+                                                </span>
+                                                <p className="text-sm text-slate-300 font-medium leading-relaxed">
+                                                    {details.materials || 'Regional stone cladding, timber joinery trims, and weather-inspired exterior color schemes.'}
+                                                </p>
+                                            </div>
+                                            <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
+                                                <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400 block mb-1.5">
+                                                    Courtyard &amp; Flora Pack ({selectedState})
+                                                </span>
+                                                <p className="text-sm text-slate-300 font-medium leading-relaxed">
+                                                    {details.landscaping || 'Regional greenery, stone pathways, and shaded courtyard sit-out options.'}
+                                                </p>
+                                            </div>
+                                        </motion.div>
+                                    </AnimatePresence>
+
+                                    <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 text-xs text-slate-300 leading-relaxed">
+                                        <strong className="text-white">Preview Limitations:</strong> Material finishes, PBR surface reflections, and time-of-day solar shadows are digital visualization aids for aesthetic review—not certified manufacturer weatherproofing tests, corrosion guarantees, or engineered thermal comfort (BTU) calculations. Always confirm physical specs with material suppliers.
                                     </div>
                                 </div>
                             </div>
@@ -373,11 +472,11 @@ export default function InteriorsExteriorsClient({
                                 <span className="text-zlendo-teal">Drag. Drop. Done.</span>
                             </h2>
                             <p className="text-xl text-zlendo-grey-medium font-medium leading-relaxed max-w-2xl mx-auto">
-                                Skip the modeling phase. Access thousands of ready-to-use 3D assets to create stunning, accurate spaces in minutes instead of hours.
+                                Skip manual 3D modeling. Browse 1,000+ true-to-scale furniture models within our 10,000+ total decor and material catalog to style spaces visually in minutes.
                             </p>
                         </div>
 
-                        <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+                        <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12">
                             {/* Feature 1 */}
                             <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100 hover:shadow-xl transition-shadow text-center">
                                 <div className="w-16 h-16 mx-auto bg-zlendo-teal/10 rounded-2xl flex items-center justify-center mb-6">
@@ -385,7 +484,7 @@ export default function InteriorsExteriorsClient({
                                 </div>
                                 <h3 className="text-xl font-black text-zlendo-grey-dark mb-3">10,000+ Assets</h3>
                                 <p className="text-zlendo-grey-medium font-medium text-sm leading-relaxed">
-                                    From luxury sofas to standard bathroom fixtures. Everything you need to furnish a complete home.
+                                    Over 1,000 3D furniture pieces alongside flooring textures, lighting fixtures, doors, and courtyard elements.
                                 </p>
                             </div>
 
@@ -397,7 +496,7 @@ export default function InteriorsExteriorsClient({
                                 </div>
                                 <h3 className="text-xl font-black text-white mb-3 relative z-10">One-Click Styling</h3>
                                 <p className="text-white/70 font-medium text-sm leading-relaxed relative z-10">
-                                    Drag and drop elements directly into your floorplan. Zero complex 3D modeling required.
+                                    Drag and drop elements directly into your 3D residence model with interactive walkthrough previews.
                                 </p>
                             </div>
 
@@ -406,38 +505,51 @@ export default function InteriorsExteriorsClient({
                                 <div className="w-16 h-16 mx-auto bg-zlendo-orange/10 rounded-2xl flex items-center justify-center mb-6">
                                     <CheckCircle2 className="w-8 h-8 text-zlendo-orange" />
                                 </div>
-                                <h3 className="text-xl font-black text-zlendo-grey-dark mb-3">Instant Budgets</h3>
+                                <h3 className="text-xl font-black text-zlendo-grey-dark mb-3">Indicative Budgets</h3>
                                 <p className="text-zlendo-grey-medium font-medium text-sm leading-relaxed">
-                                    Standard items map directly to real-world costs—generating accurate budget estimates automatically.
+                                    Catalog items map to indicative unit rates for early budget planning—confirm final contractor quotes separately.
                                 </p>
                             </div>
                         </div>
 
-                        <div className="text-center">
-                            <a
-                                href="https://app.zlendorealty.com/design-library"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-10 py-5 bg-zlendo-teal text-white font-black text-lg rounded-2xl hover:scale-105 transition-all shadow-2xl shadow-zlendo-teal/30"
-                            >
-                                Explore the Library <ChevronRight className="w-6 h-6" />
-                            </a>
+                        <div className="text-center space-y-4">
+                            <div className="flex flex-wrap justify-center gap-4">
+                                <a
+                                    href="https://app.zlendorealty.com/design-library"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 px-10 py-5 bg-zlendo-teal text-white font-black text-lg rounded-2xl hover:scale-105 transition-all shadow-2xl shadow-zlendo-teal/30"
+                                >
+                                    Explore the Library <ChevronRight className="w-6 h-6" />
+                                </a>
+                                <Link
+                                    href={plansPath}
+                                    className="inline-flex items-center gap-2 px-8 py-5 bg-white text-zlendo-grey-dark border border-slate-200 font-bold text-lg rounded-2xl hover:bg-slate-100 transition-colors"
+                                >
+                                    See Free Trial &amp; Paid Plans
+                                </Link>
+                            </div>
+                            <p className="text-xs font-bold text-slate-500">
+                                {isGlobal
+                                    ? '14-day free trial includes full asset library & 1 active project. Paid 4K render & CAD plans from $19/mo.'
+                                    : '14-day free trial includes full asset library & 1 active project. Paid 4K render & CAD plans in India start at ₹499/mo.'}
+                            </p>
                         </div>
                     </div>
                 </section>
 
-                {/* 6. CULTURE & RELIGION AWARENESS */}
+                {/* 6. OPTIONAL CULTURAL & TRADITIONAL PREFERENCES */}
                 <section className="py-16 bg-white">
                     <div className="container-custom px-4 text-center">
                         <div className="bg-zlendo-teal/5 inline-flex p-1 rounded-2xl mb-8 border border-zlendo-teal/10">
-                            <span className="px-6 py-2 rounded-xl bg-zlendo-teal text-white font-bold text-sm">{cms?.cultureBadge || 'Respecting Beliefs, Not Just Taste.'}</span>
+                            <span className="px-6 py-2 rounded-xl bg-zlendo-teal text-white font-bold text-sm">{cms?.cultureBadge || 'Respecting Preferences, Always Optional.'}</span>
                         </div>
-                        <h2 className="text-3xl md:text-5xl font-black text-zlendo-grey-dark mb-16">
-                            {cms?.cultureTitle || 'Religion & Tradition '}
-                            <span className="text-zlendo-teal">{cms?.cultureTitleHighlight || 'Sensitive.'}</span>
+                        <h2 className="text-3xl md:text-5xl font-black text-zlendo-grey-dark mb-12">
+                            {cms?.cultureTitle || 'Optional Cultural & '}
+                            <span className="text-zlendo-teal">{cms?.cultureTitleHighlight || 'Traditional Preferences.'}</span>
                         </h2>
 
-                        <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+                        <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto mb-12">
                             {resolvedCulturePoints.map((point, i) => (
                                 <div key={i} className="space-y-6">
                                     <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto ${point.colorTheme === 'orange' ? 'bg-zlendo-orange/10' : point.colorTheme === 'purple' ? 'bg-purple-100' : 'bg-zlendo-teal/10'}`}>
@@ -447,6 +559,17 @@ export default function InteriorsExteriorsClient({
                                     <p className="text-zlendo-grey-medium font-medium text-sm leading-relaxed">{point.desc}</p>
                                 </div>
                             ))}
+                        </div>
+
+                        <div className="max-w-3xl mx-auto p-6 rounded-2xl bg-slate-50 border border-slate-200 text-left flex items-start gap-4">
+                            <Compass className="w-6 h-6 text-zlendo-teal shrink-0 mt-0.5" />
+                            <div className="text-sm text-slate-600 font-medium leading-relaxed">
+                                <strong className="text-zlendo-grey-dark">Optional Design Inputs &amp; Vastu Rule Limits:</strong> Cultural modules (such as Pooja alcoves, Thinnai sit-outs, and Tulsi courtyards) are optional inputs—never enforced. Separate directional Vastu zoning checks are available in our dedicated{' '}
+                                <Link href={vastuPath} className="text-zlendo-teal font-bold underline hover:text-zlendo-grey-dark">
+                                    AI Vastu Shastra Tool
+                                </Link>{' '}
+                                as visual layout aids only; they do not guarantee compliance with local municipal bylaws or structural engineering codes.
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -458,22 +581,22 @@ export default function InteriorsExteriorsClient({
                             {cms?.ctaTitle || 'Ready to Design Your '} <br />
                             <span className="text-zlendo-teal">{cms?.ctaTitleHighlight || 'True Indian Home?'}</span>
                         </h2>
-                        <p className="text-xl text-zlendo-grey-medium font-medium max-w-2xl mx-auto mb-12 opacity-80">
-                            {cms?.ctaDesc || "Don't settle for generic templates. Experience a home that understands your culture, your state, and your lifestyle."}
+                        <p className="text-xl text-zlendo-grey-medium font-medium max-w-2xl mx-auto mb-10 opacity-80">
+                            {cms?.ctaDesc || "Start with a 14-day free trial—coordinate interiors, exterior elevations, and optional regional style presets in one 3D home design workspace."}
                         </p>
                         <div className="flex flex-col sm:flex-row justify-center gap-6">
                             <a
                                 href={SIGNUP_URL}
                                 className="px-12 py-5 bg-zlendo-teal text-white rounded-2xl font-black text-xl shadow-2xl shadow-zlendo-teal/30 hover:scale-105 transition-all flex items-center justify-center gap-3 text-center"
                             >
-                                <Home className="w-6 h-6" /> Design My Home
+                                <Home className="w-6 h-6" /> Start 14-Day Free Trial
                             </a>
-                            <a
-                                href={SIGNUP_URL}
+                            <Link
+                                href={plansPath}
                                 className="px-12 py-5 bg-white text-zlendo-grey-dark border-2 border-slate-200 rounded-2xl font-black text-xl hover:bg-slate-50 transition-all text-center"
                             >
-                                View 3D Library
-                            </a>
+                                Compare Plans &amp; Exports
+                            </Link>
                         </div>
                     </div>
 
@@ -482,36 +605,40 @@ export default function InteriorsExteriorsClient({
                     <div className="absolute -top-24 -right-24 w-64 h-64 bg-zlendo-orange/10 rounded-full blur-[100px]" />
                 </section>
 
-                {/* 8. FAQ */}
+                {/* 8. FAQ (Accessible DOM rendering matched 1:1 with FAQPage JSON-LD) */}
                 <section className="py-16 bg-white">
                     <div className="container-custom px-6 max-w-3xl mx-auto">
                         <h2 className="text-3xl font-black text-center text-zlendo-grey-dark mb-8">{cms?.faqTitle || 'Frequently Asked Questions'}</h2>
                         <div className="space-y-4">
-                            {resolvedFaqs.map((faq, i) => (
-                                <div key={i} className="border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-300 transition-colors">
-                                    <button
-                                        onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                                        className="w-full px-6 py-5 flex items-center justify-between text-left bg-transparent"
-                                    >
-                                        <span className="text-lg font-bold text-zlendo-grey-dark">{faq.q}</span>
-                                        <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${activeFaq === i ? 'rotate-180' : ''}`} />
-                                    </button>
-                                    <AnimatePresence>
-                                        {activeFaq === i && (
-                                            <motion.div
-                                                initial={{ height: 0 }}
-                                                animate={{ height: 'auto' }}
-                                                exit={{ height: 0 }}
-                                                className="overflow-hidden bg-slate-50"
-                                            >
-                                                <p className="px-6 pb-6 pt-2 text-slate-600 font-medium leading-relaxed">
-                                                    {faq.a}
-                                                </p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            ))}
+                            {resolvedFaqs.map((faq, i) => {
+                                const isOpen = activeFaq === i;
+                                return (
+                                    <div key={i} className="border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-300 transition-colors">
+                                        <button
+                                            type="button"
+                                            id={`in-ie-faq-btn-${i}`}
+                                            aria-expanded={isOpen}
+                                            aria-controls={`in-ie-faq-panel-${i}`}
+                                            onClick={() => setActiveFaq(isOpen ? null : i)}
+                                            className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-zlendo-teal"
+                                        >
+                                            <span className="text-lg font-bold text-zlendo-grey-dark">{faq.q}</span>
+                                            <ChevronDown className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-zlendo-teal' : ''}`} aria-hidden="true" />
+                                        </button>
+                                        <div
+                                            id={`in-ie-faq-panel-${i}`}
+                                            role="region"
+                                            aria-labelledby={`in-ie-faq-btn-${i}`}
+                                            hidden={!isOpen}
+                                            className="bg-slate-50"
+                                        >
+                                            <p className="px-6 pb-6 pt-3 text-slate-600 font-medium leading-relaxed">
+                                                {faq.a}
+                                            </p>
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </section>
