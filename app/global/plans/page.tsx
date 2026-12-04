@@ -6,8 +6,8 @@ import { Offer } from '@/lib/services/offerService';
 import { API_BASE_URL, DEFAULT_API_TOKEN } from '@/lib/config/env';
 
 export const metadata = createPageMetadata({
-    title: 'Subscription Plans | Zlendo Realty',
-    description: 'Choose a Zlendo Realty plan that fits your needs. Enterprise-grade solutions for individuals and businesses.',
+    title: 'Pricing & Plans for 3D Home Design Software | Zlendo Realty',
+    description: 'Compare Zlendo Realty pricing plans for AI floor planning and 3D home design. Flexible subscriptions for individuals, professionals and businesses worldwide.',
     path: '/plans',
 });
 
