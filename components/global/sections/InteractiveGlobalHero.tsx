@@ -97,7 +97,7 @@ export default function InteractiveGlobalHero() {
                             AI &amp; 3D HOME DESIGN SOFTWARE
                         </p>
                         <h1 id="home-hero-title">
-                            AI &amp; 3D Home Design Software.
+                            AI &amp; 3D Home Design Software.{' '}
                             <br />
                             <span>Your floor plan, your home in 3D.</span>
                         </h1>
