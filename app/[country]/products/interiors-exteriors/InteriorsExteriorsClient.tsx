@@ -116,8 +116,8 @@ export default function InteriorsExteriorsClient({
                                     </div>
                                     <p className="text-xs font-bold text-slate-500">
                                         {isGlobal
-                                            ? '14-day free trial · 1 active project preview · No credit card required. Paid plans from $19/mo.'
-                                            : '14-day free trial · 1 active project preview · No credit card required. Paid India plans start at ₹499/mo.'}
+                                            ? 'free trial · 1 active project preview · No credit card required. Paid plans from $19/mo.'
+                                            : 'free trial · 1 active project preview · No credit card required. Paid India plans start at ₹499/mo.'}
                                     </p>
                                 </div>
                             </motion.div>
@@ -531,8 +531,8 @@ export default function InteriorsExteriorsClient({
                             </div>
                             <p className="text-xs font-bold text-slate-500">
                                 {isGlobal
-                                    ? '14-day free trial includes full asset library & 1 active project. Paid 4K render & CAD plans from $19/mo.'
-                                    : '14-day free trial includes full asset library & 1 active project. Paid 4K render & CAD plans in India start at ₹499/mo.'}
+                                    ? 'free trial includes full asset library & 1 active project. Paid 4K render & CAD plans from $19/mo.'
+                                    : 'free trial includes full asset library & 1 active project. Paid 4K render & CAD plans in India start at ₹499/mo.'}
                             </p>
                         </div>
                     </div>
@@ -582,14 +582,14 @@ export default function InteriorsExteriorsClient({
                             <span className="text-zlendo-teal">{cms?.ctaTitleHighlight || 'True Indian Home?'}</span>
                         </h2>
                         <p className="text-xl text-zlendo-grey-medium font-medium max-w-2xl mx-auto mb-10 opacity-80">
-                            {cms?.ctaDesc || "Start with a 14-day free trial—coordinate interiors, exterior elevations, and optional regional style presets in one 3D home design workspace."}
+                            {cms?.ctaDesc || "Start with a free trial—coordinate interiors, exterior elevations, and optional regional style presets in one 3D home design workspace."}
                         </p>
                         <div className="flex flex-col sm:flex-row justify-center gap-6">
                             <a
                                 href={SIGNUP_URL}
                                 className="px-12 py-5 bg-zlendo-teal text-white rounded-2xl font-black text-xl shadow-2xl shadow-zlendo-teal/30 hover:scale-105 transition-all flex items-center justify-center gap-3 text-center"
                             >
-                                <Home className="w-6 h-6" /> Start 14-Day Free Trial
+                                <Home className="w-6 h-6" /> Start Free Trial
                             </a>
                             <Link
                                 href={plansPath}

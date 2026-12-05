@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
     Sun,
     Moon,
@@ -15,12 +16,15 @@ import {
     Play,
     ChevronDown,
     Sparkles,
+    Info,
+    ShieldCheck
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { LOGIN_URL, SIGNUP_URL, designLibrary } from '@/lib/constants/urls';
+import { motion } from 'framer-motion';
+import { LOGIN_URL, SIGNUP_URL } from '@/lib/constants/urls';
 
 interface RealisticRendersClientProps {
     cms: any;
+    country?: string;
     resolvedFaqs: any[];
 }
 
@@ -33,9 +37,11 @@ const IconMapper: { [key: string]: any } = {
 const DayImg = '/assets/realistic-renders/day_render.webp';
 const NightImg = '/assets/realistic-renders/night_render.webp';
 
-export default function RealisticRendersClient({ cms, resolvedFaqs }: RealisticRendersClientProps) {
+export default function RealisticRendersClient({ cms, country = 'in', resolvedFaqs }: RealisticRendersClientProps) {
     const [timeOfDay, setTimeOfDay] = useState<'morning' | 'day' | 'evening' | 'night'>('day');
-    const [activeFaq, setActiveFaq] = useState<number | null>(null);
+    const [activeFaq, setActiveFaq] = useState<number | null>(0);
+    const isGlobal = country === 'global';
+    const plansPath = isGlobal ? '/plans' : `/${country}/plans`;
 
     // Lighting simulation data
     const lightingStates = {
@@ -78,9 +84,27 @@ export default function RealisticRendersClient({ cms, resolvedFaqs }: RealisticR
     ];
 
     const qualityTiers = cms?.qualityTiers || [
-        { title: 'Preview Draft', resolution: '1K Resolution', time: '< 10 Seconds', useCase: 'Quick layout checks', iconName: 'Monitor' },
-        { title: 'Standard HD', resolution: '4K Resolution', time: '~ 2 Minutes', useCase: 'Client presentations', iconName: 'ImageIcon' },
-        { title: 'Ultra Photoreal', resolution: '8K Resolution', time: '~ 5 Minutes', useCase: 'Marketing & Print', iconName: 'Sliders' }
+        {
+            title: 'Standard Preview',
+            resolution: '1080p (Full HD)',
+            time: '~15–30 Seconds',
+            useCase: 'Quick layout & lighting checks · trial (watermarked)',
+            iconName: 'Monitor'
+        },
+        {
+            title: '4K Ultra-HD',
+            resolution: '3840 × 2160 (4K)',
+            time: '~1–2 Minutes',
+            useCase: isGlobal ? 'Watermark-free + commercial rights ($19/mo+)' : 'Watermark-free + commercial rights (₹499/mo+)',
+            iconName: 'ImageIcon'
+        },
+        {
+            title: '8K Presentation',
+            resolution: '7680 × 4320 (8K)',
+            time: '~3–5 Minutes',
+            useCase: 'Large-format marketing & print · Pro/Enterprise plans',
+            iconName: 'Sliders'
+        }
     ];
 
     const audienceRoles = cms?.audienceRoles || [
@@ -94,7 +118,7 @@ export default function RealisticRendersClient({ cms, resolvedFaqs }: RealisticR
         <div className={`font-nunito transition-colors duration-700 ${timeOfDay === 'night' ? 'bg-slate-950 text-white' : 'bg-white text-zlendo-grey-dark'}`}>
             <main>
                 {/* 1. HERO SECTION */}
-                <section className="relative min-h-[auto] lg:min-h-[90vh] flex items-center pt-8 lg:pt-20 pb-8 lg:pb-0 overflow-hidden text-center">
+                <section className="relative min-h-[auto] lg:min-h-[90vh] flex items-center pt-8 lg:pt-8 pb-8 lg:pb-0 overflow-hidden text-center">
                     <div className="absolute inset-0 z-0 transition-opacity duration-1000">
                         <img
                             src={cms?.heroImage || "/assets/realistic-renders/hero-renders.webp"}
@@ -141,21 +165,55 @@ export default function RealisticRendersClient({ cms, resolvedFaqs }: RealisticR
                                 initial={{ opacity: 0, y: 30 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="flex flex-col sm:flex-row items-center justify-center gap-4"
+                                className="space-y-4"
                             >
-                                <a
-                                    href={SIGNUP_URL}
-                                    className={`px-10 py-5 rounded-2xl font-black text-xl shadow-2xl hover:scale-105 transition-all flex items-center gap-2 ${timeOfDay === 'night' ? 'bg-white text-slate-900' : 'bg-zlendo-teal text-white shadow-zlendo-teal/30'}`}
-                                >
-                                    {cms?.heroCtaLabel || 'Generate Photorealistic View'} <ArrowRight className="w-5 h-5" />
-                                </a>
-                                <a
-                                    href={LOGIN_URL}
-                                    className={`px-10 py-5 rounded-2xl font-bold text-xl border hover:bg-white/10 transition-all flex items-center gap-2 ${timeOfDay === 'night' ? 'text-white border-white/20' : 'bg-white text-zlendo-grey-dark border-slate-200'}`}
-                                >
-                                    <Play className="w-5 h-5 fill-current" /> {cms?.heroSecondaryCtaLabel || 'View Gallery'}
-                                </a>
+                                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                                    <a
+                                        href={SIGNUP_URL}
+                                        className={`px-10 py-5 rounded-2xl font-black text-xl shadow-2xl hover:scale-105 transition-all flex items-center gap-2 ${timeOfDay === 'night' ? 'bg-white text-slate-900' : 'bg-zlendo-teal text-white shadow-zlendo-teal/30'}`}
+                                    >
+                                        {cms?.heroCtaLabel || 'Start Free Trial'} <ArrowRight className="w-5 h-5" />
+                                    </a>
+                                    <Link
+                                        href={plansPath}
+                                        className={`px-10 py-5 rounded-2xl font-bold text-xl border hover:bg-white/10 transition-all flex items-center gap-2 ${timeOfDay === 'night' ? 'text-white border-white/20' : 'bg-white text-zlendo-grey-dark border-slate-200'}`}
+                                    >
+                                        <ShieldCheck className="w-5 h-5 text-zlendo-teal" /> {cms?.heroSecondaryCtaLabel || 'View Plans & Rights'}
+                                    </Link>
+                                </div>
+                                <p className={`text-xs font-bold ${timeOfDay === 'night' ? 'text-slate-300' : 'text-slate-600'}`}>
+                                    {isGlobal
+                                        ? 'free trial: 1080p previews & 1 active project (no card). Paid plans ($19/mo+) unlock watermark-free 4K/8K exports & commercial rights.'
+                                        : 'free trial: 1080p previews & 1 active project (no card). Paid India plans (₹499/mo+) unlock watermark-free 4K/8K exports & commercial rights.'}
+                                </p>
                             </motion.div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* 1.5. SUPPORTED INPUTS & COMPATIBILITY (P12-05) */}
+                <section className={`py-10 border-b ${timeOfDay === 'night' ? 'bg-slate-900 border-white/10' : 'bg-slate-50 border-slate-200/60'}`}>
+                    <div className="container-custom px-4 max-w-6xl mx-auto">
+                        <div className={`grid md:grid-cols-2 gap-6 items-center p-6 md:p-8 rounded-3xl border ${timeOfDay === 'night' ? 'bg-white/5 border-white/10' : 'bg-white border-slate-200/80 shadow-sm'}`}>
+                            <div>
+                                <span className="text-xs font-black uppercase tracking-widest text-zlendo-teal block mb-1.5">
+                                    Live Supported Inputs
+                                </span>
+                                <h2 className="text-xl font-black mb-2">
+                                    Zlendo 3D Projects + JPG, PNG &amp; PDF Plans
+                                </h2>
+                                <p className={`text-sm font-medium leading-relaxed ${timeOfDay === 'night' ? 'text-slate-300' : 'text-slate-600'}`}>
+                                    Render directly from your Zlendo 3D Floor Planner project, or upload JPG, PNG, or PDF floor plans to convert into 3D before rendering.
+                                </p>
+                            </div>
+                            <div className={`p-5 rounded-2xl border ${timeOfDay === 'night' ? 'bg-amber-500/10 border-amber-400/20' : 'bg-amber-50/70 border-amber-200/70'}`}>
+                                <span className={`text-xs font-black uppercase tracking-widest block mb-1.5 ${timeOfDay === 'night' ? 'text-amber-300' : 'text-amber-700'}`}>
+                                    Planned / External CAD Note
+                                </span>
+                                <p className={`text-sm font-medium leading-relaxed ${timeOfDay === 'night' ? 'text-amber-100' : 'text-amber-900'}`}>
+                                    Direct native imports for <strong>DWG, SketchUp, Revit, Archicad, and Rhino</strong> are planned and not yet live. Export 2D drawings as PDF or PNG to bring them into Zlendo Realty today.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -264,9 +322,15 @@ export default function RealisticRendersClient({ cms, resolvedFaqs }: RealisticR
                                     {cms?.lightingTitle || 'Light Changes'} <br />
                                     <span className={lightingStates[timeOfDay].accent}>{cms?.lightingTitleHighlight || 'Everything.'}</span>
                                 </h2>
-                                <p className={`text-xl font-medium mb-10 ${timeOfDay === 'night' ? 'text-slate-300' : 'text-zlendo-grey-medium'}`}>
-                                    {cms?.lightingDesc || "Don't build in the dark. Simulate exactly how sunlight moves across your floor plan throughout the day."}
+                                <p className={`text-xl font-medium mb-6 ${timeOfDay === 'night' ? 'text-slate-300' : 'text-zlendo-grey-medium'}`}>
+                                    {cms?.lightingDesc || 'Preview how directional sunlight angles and artificial evening lighting affect mood, shadows, and surface contrast across your floor plan.'}
                                 </p>
+                                <div className={`mb-8 p-4 rounded-2xl border flex items-start gap-3 text-xs leading-relaxed ${timeOfDay === 'night' ? 'bg-white/5 border-white/10 text-slate-300' : 'bg-white/80 border-black/10 text-slate-600'}`}>
+                                    <Info className="w-4 h-4 text-zlendo-teal shrink-0 mt-0.5" />
+                                    <span>
+                                        <strong>Preview Limitation:</strong> Time-of-day toggles visualize directional light and shadow mood for design presentation—they do not perform engineered photometric lux, daylight-factor, or thermal comfort calculations.
+                                    </span>
+                                </div>
 
                                 {/* Time Toggles */}
                                 <div className="space-y-4">
@@ -326,7 +390,7 @@ export default function RealisticRendersClient({ cms, resolvedFaqs }: RealisticR
                         </p>
                     </div>
 
-                    <div className="container-custom px-4 grid md:grid-cols-3 gap-8">
+                    <div className="container-custom px-4 grid md:grid-cols-3 gap-8 mb-14">
                         {qualityTiers.map((tier: any, i: number) => {
                             const Icon = IconMapper[tier.iconName] || Monitor;
                             return (
@@ -351,6 +415,52 @@ export default function RealisticRendersClient({ cms, resolvedFaqs }: RealisticR
                                 </div>
                             );
                         })}
+                    </div>
+
+                    {/* Sample Project Input -> Output (P12-09) */}
+                    <div className="container-custom px-4">
+                        <div className={`rounded-[2.5rem] p-8 md:p-10 border ${timeOfDay === 'night' ? 'bg-white/5 border-white/10' : 'bg-slate-50 border-slate-200/70'}`}>
+                            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                                <div>
+                                    <span className="text-xs font-black uppercase tracking-widest text-zlendo-teal block mb-1">
+                                        Sample Project Output
+                                    </span>
+                                    <h3 className="text-2xl md:text-3xl font-black">
+                                        From 2D Floor Plan Input to 4K Render
+                                    </h3>
+                                </div>
+                                <div className="flex flex-wrap gap-2 text-xs font-bold">
+                                    <span className={`px-3 py-1.5 rounded-lg border ${timeOfDay === 'night' ? 'bg-white/10 border-white/10 text-white' : 'bg-white border-slate-200 text-slate-700'}`}>Resolution: 3840 × 2160 (4K)</span>
+                                    <span className={`px-3 py-1.5 rounded-lg border ${timeOfDay === 'night' ? 'bg-white/10 border-white/10 text-white' : 'bg-white border-slate-200 text-slate-700'}`}>Elapsed: 1 min 45 sec</span>
+                                    <span className={`px-3 py-1.5 rounded-lg border ${timeOfDay === 'night' ? 'bg-white/10 border-white/10 text-white' : 'bg-white border-slate-200 text-slate-700'}`}>Materials: Matte Oak &amp; Warm 3000K</span>
+                                </div>
+                            </div>
+
+                            <div className="grid md:grid-cols-2 gap-6">
+                                <div className={`p-4 rounded-2xl border ${timeOfDay === 'night' ? 'bg-slate-950/60 border-white/10' : 'bg-white border-slate-200/70'}`}>
+                                    <div className="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-3">
+                                        <img
+                                            src="/assets/2d-to-3d/before-plan.webp"
+                                            alt="2D floor plan input uploaded to Zlendo Realty"
+                                            className="w-full h-full object-cover"
+                                            loading="lazy"
+                                        />
+                                    </div>
+                                    <div className="text-xs font-black uppercase tracking-wider text-slate-400">Input · 2D Plan (PNG/PDF or Floor Planner)</div>
+                                </div>
+                                <div className={`p-4 rounded-2xl border ${timeOfDay === 'night' ? 'bg-slate-950/60 border-white/10' : 'bg-white border-slate-200/70'}`}>
+                                    <div className="aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 mb-3">
+                                        <img
+                                            src="/assets/2d-to-3d/after-render.webp"
+                                            alt="Rendered 3D residential visualization generated from floor plan"
+                                            className="w-full h-full object-cover"
+                                            loading="lazy"
+                                        />
+                                    </div>
+                                    <div className="text-xs font-black uppercase tracking-wider text-zlendo-teal">Output · Cloud 3D Render (4K Export on Paid Plans)</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -397,48 +507,63 @@ export default function RealisticRendersClient({ cms, resolvedFaqs }: RealisticR
                             <p className="text-xl md:text-2xl font-medium mb-12 opacity-80 max-w-2xl mx-auto">
                                 {cms?.ctaDesc || 'Start capturing photorealistic memories of your design today.'}
                             </p>
-                            <div className="flex flex-col sm:flex-row justify-center gap-6">
+                            <div className="flex flex-col sm:flex-row justify-center gap-4 mb-4">
                                 <a
                                     href={SIGNUP_URL}
                                     className={`px-12 py-5 rounded-2xl font-black text-xl shadow-2xl hover:scale-105 transition-all text-center ${timeOfDay === 'night' ? 'bg-white text-slate-950' : 'bg-zlendo-teal text-white shadow-zlendo-teal/30'}`}
                                 >
-                                    {cms?.ctaLabel || 'Start Rendering Now'}
+                                    {cms?.ctaLabel || 'Start Free Trial'}
                                 </a>
+                                <Link
+                                    href={plansPath}
+                                    className={`px-10 py-5 rounded-2xl font-bold text-xl border transition-all text-center ${timeOfDay === 'night' ? 'border-white/20 text-white hover:bg-white/10' : 'bg-white text-zlendo-grey-dark border-slate-200 hover:bg-slate-50'}`}
+                                >
+                                    Compare Commercial Plans
+                                </Link>
                             </div>
+                            <p className={`text-xs font-bold ${timeOfDay === 'night' ? 'text-slate-400' : 'text-slate-500'}`}>
+                                {isGlobal
+                                    ? 'free trial includes 1080p previews & 1 active project. Paid plans from $19/mo unlock 4K/8K watermark-free downloads & commercial rights.'
+                                    : 'free trial includes 1080p previews & 1 active project. Paid India plans from ₹499/mo unlock 4K/8K watermark-free downloads & commercial rights.'}
+                            </p>
                         </div>
                     </div>
                 </section>
 
-                {/* 8. FAQ */}
+                {/* 8. FAQ (Accessible DOM rendering matched 1:1 with FAQPage JSON-LD) */}
                 <section className={`py-12 lg:py-16 ${timeOfDay === 'night' ? 'bg-slate-900 border-t border-white/5' : 'bg-white border-t border-slate-100'}`}>
                     <div className="container-custom px-6 max-w-3xl mx-auto">
                         <h2 className="text-3xl font-black text-center mb-8">{cms?.faqTitle || 'Frequently Asked Questions'}</h2>
                         <div className="space-y-4">
-                            {resolvedFaqs.map((faq, i) => (
-                                <div key={i} className={`border rounded-2xl overflow-hidden transition-colors ${timeOfDay === 'night' ? 'border-white/10 hover:border-white/20' : 'border-slate-200 hover:border-slate-300'}`}>
-                                    <button
-                                        onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                                        className="w-full px-6 py-5 flex items-center justify-between text-left bg-transparent"
-                                    >
-                                        <span className={`text-lg font-bold ${timeOfDay === 'night' ? 'text-white' : 'text-zlendo-grey-dark'}`}>{faq.q}</span>
-                                        <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${activeFaq === i ? 'rotate-180' : ''}`} />
-                                    </button>
-                                    <AnimatePresence>
-                                        {activeFaq === i && (
-                                            <motion.div
-                                                initial={{ height: 0 }}
-                                                animate={{ height: 'auto' }}
-                                                exit={{ height: 0 }}
-                                                className="overflow-hidden bg-white/5"
-                                            >
-                                                <p className={`px-6 pb-6 pt-2 font-medium leading-relaxed ${timeOfDay === 'night' ? 'text-slate-400 text-left' : 'text-slate-600 text-left'}`}>
-                                                    {faq.a}
-                                                </p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            ))}
+                            {resolvedFaqs.map((faq, i) => {
+                                const isOpen = activeFaq === i;
+                                return (
+                                    <div key={i} className={`border rounded-2xl overflow-hidden transition-colors ${timeOfDay === 'night' ? 'border-white/10 hover:border-white/20' : 'border-slate-200 hover:border-slate-300'}`}>
+                                        <button
+                                            type="button"
+                                            id={`in-rr-faq-btn-${i}`}
+                                            aria-expanded={isOpen}
+                                            aria-controls={`in-rr-faq-panel-${i}`}
+                                            onClick={() => setActiveFaq(isOpen ? null : i)}
+                                            className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-zlendo-teal"
+                                        >
+                                            <span className={`text-lg font-bold ${timeOfDay === 'night' ? 'text-white' : 'text-zlendo-grey-dark'}`}>{faq.q}</span>
+                                            <ChevronDown className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-zlendo-teal' : ''}`} aria-hidden="true" />
+                                        </button>
+                                        <div
+                                            id={`in-rr-faq-panel-${i}`}
+                                            role="region"
+                                            aria-labelledby={`in-rr-faq-btn-${i}`}
+                                            hidden={!isOpen}
+                                            className={timeOfDay === 'night' ? 'bg-white/5' : 'bg-slate-50'}
+                                        >
+                                            <p className={`px-6 pb-6 pt-3 font-medium leading-relaxed ${timeOfDay === 'night' ? 'text-slate-300 text-left' : 'text-slate-600 text-left'}`}>
+                                                {faq.a}
+                                            </p>
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </section>

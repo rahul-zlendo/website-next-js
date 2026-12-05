@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title,
         description:
             cms?.seoDescription ||
-            'Design unified 3D interiors, exterior elevations, and state-inspired landscapes for Indian homes. Start a 14-day free trial with INR plans from ₹499/mo.',
+            'Design unified 3D interiors, exterior elevations, and state-inspired landscapes for Indian homes. Start a free trial with INR plans from ₹499/mo.',
         path,
         ogImage: {
             url: 'https://zlendorealty.com/images/products/interiors-exteriors.webp',
@@ -216,7 +216,7 @@ export default async function InteriorsExteriorsPage({ params }: PageProps) {
         },
         {
             q: 'What is included in the free trial, and what are the plan limits in India?',
-            a: 'You get a 14-day free trial with full interior/exterior 3D editing, state presets, and 1 active preview project without a credit card. Production 4K render downloads, DXF/CAD exports, and multi-project access require an active paid plan in India starting at ₹499/month (see /in/plans).'
+            a: 'You get a free trial with full interior/exterior 3D editing, state presets, and 1 active preview project without a credit card. Production 4K render downloads, DXF/CAD exports, and multi-project access require an active paid plan in India starting at ₹499/month (see /in/plans).'
         },
         {
             q: 'Can I share visuals with family members or contractors?',
@@ -270,8 +270,8 @@ export default async function InteriorsExteriorsPage({ params }: PageProps) {
             price: '0',
             priceCurrency: isGlobal ? 'USD' : 'INR',
             description: isGlobal
-                ? '14-day free trial with full interior/exterior modeling and 1 active project preview (no credit card required). Paid plans with 4K renders and CAD exports start at $19/mo (see /plans).'
-                : '14-day free trial with full interior/exterior modeling and 1 active project preview (no credit card required). Paid plans in India start at ₹499/mo (see /in/plans).'
+                ? 'free trial with full interior/exterior modeling and 1 active project preview (no credit card required). Paid plans with 4K renders and CAD exports start at $19/mo (see /plans).'
+                : 'free trial with full interior/exterior modeling and 1 active project preview (no credit card required). Paid plans in India start at ₹499/mo (see /in/plans).'
         },
         creator: {
             '@type': 'Organization',

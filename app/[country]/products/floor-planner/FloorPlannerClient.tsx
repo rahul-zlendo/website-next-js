@@ -399,7 +399,7 @@ export default function FloorPlannerClient({
                                     {cms?.individualCardDesc ?? 'Design your dream home, visualize renovations, and get cost estimates in minutes with free trial access.'}
                                 </p>
                                 <ul className="space-y-4 mb-10">
-                                    {(cms?.individualCardFeatures ?? ['14-day full drafting trial (no card required)', '1 active project draft with live 3D walkthrough', 'Standard HD preview rendering']).map((f: string) => (
+                                    {(cms?.individualCardFeatures ?? ['full drafting trial (no card required)', '1 active project draft with live 3D walkthrough', 'Standard HD preview rendering']).map((f: string) => (
                                         <li key={f} className="flex items-center gap-3 font-bold text-slate-700">
                                             <CheckCircle2 className="w-5 h-5 text-zlendo-teal" /> {f}
                                         </li>
@@ -455,7 +455,7 @@ export default function FloorPlannerClient({
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-100">
                             <div>
                                 <h3 className="text-2xl font-black text-zlendo-grey-dark">Plan Entitlements & Export Capabilities</h3>
-                                <p className="text-slate-500 text-sm mt-1">Clear format breakdown between the 14-day free trial and paid professional tiers.</p>
+                                <p className="text-slate-500 text-sm mt-1">Clear format breakdown between the free trial and paid professional tiers.</p>
                             </div>
                             <Link href="/in/plans" className="inline-flex items-center gap-1.5 text-sm font-bold text-zlendo-teal hover:underline self-start md:self-auto">
                                 View full pricing & limits <ArrowRight className="w-4 h-4" />

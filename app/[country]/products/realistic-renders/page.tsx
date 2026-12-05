@@ -4,7 +4,6 @@ import RealisticRendersClient from './RealisticRendersClient';
 import { client } from '@/lib/sanity/client';
 import { realisticRendersPageQuery } from '@/lib/sanity/queries';
 import JsonLd from '@/components/common/JsonLd';
-import { ZLENDO_AGGREGATE_RATING } from '@/lib/utils/structuredData';
 
 interface PageProps {
   params: Promise<{ country: string }>;
@@ -21,17 +20,19 @@ export async function generateMetadata(
   const isGlobal = countryCode === 'global';
   const path = isGlobal ? '/products/realistic-renders' : `/${countryCode}/products/realistic-renders`;
 
-  let title = data?.seoTitle || `Realistic Renders | 8K Interior Visualization`;
+  const title = data?.seoTitle || `Realistic Renders | 4K & 8K Cloud Visualization`;
 
   return createPageMetadata({
-    title: title,
-    description: data?.seoDescription || 'Experience your future home with 8K photorealism and intelligent light simulation.',
-    path: path,
+    title,
+    description:
+      data?.seoDescription ||
+      'Generate 1080p, 4K, and 8K cloud architectural renders with PBR materials and daylight mood previews. Start a free trial with India plans from ₹499/mo.',
+    path,
     ogImage: {
-      url: 'https://zlendorealty.com/assets/realistic-renders/hero-renders.webp',
-      width: 1200,
-      height: 630,
-      alt: 'Zlendo Realty Realistic Renders',
+      url: 'https://zlendorealty.com/images/products/luxury-modern-interior.webp',
+      width: 2400,
+      height: 1600,
+      alt: 'Zlendo Realty Realistic Renders – 4K & 8K Cloud Architectural Visualization',
       type: 'image/webp',
     },
   });
@@ -45,103 +46,93 @@ export default async function RealisticRendersPage({ params }: PageProps) {
 
   const cms = await client.fetch(realisticRendersPageQuery);
 
-  // FAQ Schema for SEO
   const resolvedFaqs = cms?.faqs?.map((f: any) => ({
     q: f.question,
     a: f.answer
   })) || [
       {
-        q: "What are realistic renders?",
-        a: "Realistic renders are high-quality 3D rendering images that closely resemble real photographs. They show how the final space is expected to look after completion."
+        q: 'What file formats and inputs are supported?',
+        a: 'You can render directly from any Zlendo Realty 3D Floor Planner project, or upload 2D floor plans and sketches in JPG, PNG, or PDF format to convert into 3D first. Direct native imports for DWG, SketchUp, Revit, Archicad, and Rhino are planned and not yet supported.'
       },
       {
-        q: "Why are they useful?",
-        a: "They help you visualize the final outcome before construction begins, improving clarity and confidence in design decisions through photorealistic 3D rendering."
+        q: 'How long do renders take at each resolution?',
+        a: 'Cloud render times depend on target resolution, scene complexity, and queue load: Standard 1080p previews take ~15–30 seconds, 4K Ultra-HD renders take ~1–2 minutes, and 8K presentation renders take ~3–5 minutes.'
       },
       {
-        q: "Can I use them for marketing?",
-        a: "Yes. These visuals are ideal for brochures, websites, and property listings, making them valuable for real estate design services and marketing presentations."
+        q: 'What is included in the free trial, and what are the commercial rights?',
+        a: isGlobal
+          ? 'The free trial includes standard 1080p cloud previews and 1 active project (no credit card required, for personal evaluation). Paid plans ($19/mo+) unlock watermark-free 4K/8K downloads and full commercial usage rights (see /plans).'
+          : 'The free trial includes standard 1080p cloud previews and 1 active project (no credit card required, for personal evaluation). Paid India plans starting at ₹499/mo unlock watermark-free 4K/8K downloads and full commercial usage rights for marketing and client presentations (see /in/plans).'
       },
       {
-        q: "Do they include lighting and shadows?",
-        a: "Yes. The renders simulate natural lighting, shadows, reflections, and textures, delivering highly detailed architectural 3D rendering services."
+        q: 'Do renders include daylight and shadow previews, and are they physically measured?',
+        a: 'Yes, you can preview morning, daytime, golden hour, and evening lighting moods with directional shadows. These are visual presentation previews rather than engineered photometric lux or thermal energy calculations.'
       },
       {
-        q: "Can I generate renders for all rooms?",
-        a: "Yes. You can create renders for any room or area individually, supporting complete residential 3D design services."
-      },
-      {
-        q: "Can I download these images?",
-        a: "Yes. All renders are downloadable and shareable, making them easy to use across digital and print platforms."
+        q: 'Can I generate renders for every room and download them?',
+        a: 'Yes. You can render individual rooms or full residential interiors/exteriors and download 1080p trial previews or watermark-free 4K/8K stills on paid plans.'
       }
     ];
 
   const faqSchema = {
-    "@context": "https://schema.org/",
-    "@type": "FAQPage",
-    "name": cms?.faqTitle || "Photorealistic Rendering FAQs",
-    "mainEntity": resolvedFaqs.map((faq: any) => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.a
+    '@context': 'https://schema.org/',
+    '@type': 'FAQPage',
+    name: cms?.faqTitle || 'Photorealistic Rendering FAQs',
+    mainEntity: resolvedFaqs.map((faq: any) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a
       }
     }))
   };
 
   const softwareApplicationSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Zlendo Realty Realistic Renders",
-    "applicationCategory": "DesignApplication",
-    "applicationSubCategory": "Photorealistic Rendering Software",
-    "operatingSystem": "Web",
-    "url": fullUrl,
-    "description": "AI-powered photorealistic rendering software that creates ultra-realistic 4K and 8K architectural visualizations with ray-traced lighting, cinematic depth of field, realistic materials, global illumination, and immersive interior and exterior scenes.",
-    "image": "https://zlendorealty.com/favicon.ico",
-    "softwareVersion": "1.0",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "description": "Free AI-powered realistic rendering platform for architectural visualization"
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Zlendo Realty Realistic Renders',
+    applicationCategory: 'DesignApplication',
+    applicationSubCategory: 'Photorealistic Rendering Software',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Cloud-based AI architectural rendering software for 1080p, 4K, and 8K interior and exterior visualizations with PBR materials and daylight mood previews.',
+    image: 'https://zlendorealty.com/images/products/luxury-modern-interior.webp',
+    softwareVersion: '1.0',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: isGlobal ? 'USD' : 'INR',
+      description: isGlobal
+        ? 'free trial with standard 1080p cloud previews and 1 active project (no credit card required). Paid plans with 4K/8K watermark-free exports and commercial rights start at $19/mo (see /plans).'
+        : 'free trial with standard 1080p cloud previews and 1 active project (no credit card required). Paid India plans with 4K/8K watermark-free exports and commercial rights start at ₹499/mo (see /in/plans).'
     },
-    "aggregateRating": ZLENDO_AGGREGATE_RATING,
-    "creator": {
-      "@type": "Organization",
-      "name": "Zlendo Realty",
-      "url": "https://zlendorealty.com"
+    creator: {
+      '@type': 'Organization',
+      name: 'Zlendo Realty',
+      url: 'https://zlendorealty.com'
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Zlendo Realty",
-      "url": "https://zlendorealty.com"
+    publisher: {
+      '@type': 'Organization',
+      name: 'Zlendo Realty',
+      url: 'https://zlendorealty.com'
     },
-    "featureList": [
-      "AI-powered photorealistic rendering",
-      "4K and 8K architectural visualization",
-      "Ray-traced lighting simulation",
-      "Global illumination rendering",
-      "Physically based materials",
-      "Cinematic depth of field",
-      "Interior and exterior rendering",
-      "Time-of-day sunlight simulation",
-      "Realistic shadow and reflection rendering",
-      "Professional camera angle controls",
-      "Ultra-fast cloud rendering",
-      "Marketing-ready architectural visuals",
-      "Client presentation render generation",
-      "Photorealistic texture mapping"
+    featureList: [
+      'Cloud-based 1080p, 4K, and 8K architectural rendering',
+      'Direct Zlendo 3D Floor Planner integration',
+      'JPG, PNG, and PDF 2D-to-3D render workflow',
+      'PBR material and texture customization',
+      'Directional daylight and evening lighting mood preview',
+      'Commercial usage rights on paid plans'
     ]
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationSchema) }} />
+      <JsonLd schema={softwareApplicationSchema} />
       <JsonLd schema={faqSchema} />
-      <RealisticRendersClient cms={cms} resolvedFaqs={resolvedFaqs} />
+      <RealisticRendersClient cms={cms} country={countryCode} resolvedFaqs={resolvedFaqs} />
     </>
   );
 }
-

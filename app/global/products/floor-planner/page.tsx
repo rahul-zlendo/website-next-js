@@ -39,7 +39,7 @@ const softwareApplicationSchema = {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD",
-    "description": "14-day free trial with full access and no credit card required"
+    "description": "free trial with full access and no credit card required"
   },
   "creator": {
     "@type": "Organization",
@@ -112,7 +112,7 @@ const GlobalFloorPlannerPage = async () => {
         image: "/assets/floor-planner/3d-sketch.webp",
         ctaText: "Start Designing Free",
         ctaLink: SIGNUP_URL,
-        ctaSubtext: "14-day trial with full access. No card needed.",
+        ctaSubtext: "free trial with full access. No card needed.",
         ctaInfoLink: {
           text: "View Plans & Limits",
           href: "/plans"
@@ -245,8 +245,8 @@ const GlobalFloorPlannerPage = async () => {
             answer: "For import, Zlendo Realty accepts DWG, DXF, PDF, and raster images (JPG, PNG). For export, you can download scaled PDFs, high-res images, and 2D DXF files for CAD interoperability. Native DWG export is in active development."
           },
           {
-            question: "What is included in the 14-day free trial, and what are the export restrictions?",
-            answer: "The 14-day free trial gives you full access to all drafting, intelligent wall snapping, multi-story design, and interactive 3D conversion tools without requiring a credit card. You can draft and preview unlimited floor plan designs in real-time. Exporting high-resolution CAD vector files (such as 2D DXF) and presentation PDFs requires an active trial or subscription plan. You can view full plan tiers and limits on our /plans page."
+            question: "What is included in the free trial, and what are the export restrictions?",
+            answer: "The ree trial gives you full access to all drafting, intelligent wall snapping, multi-story design, and interactive 3D conversion tools without requiring a credit card. You can draft and preview unlimited floor plan designs in real-time. Exporting high-resolution CAD vector files (such as 2D DXF) and presentation PDFs requires an active trial or subscription plan. You can view full plan tiers and limits on our /plans page."
           }
         ]
       },
@@ -256,7 +256,7 @@ const GlobalFloorPlannerPage = async () => {
         subheading: "Join modern homeowners and design professionals who choose Zlendo Realty over guesswork.",
         primaryCta: {
           text: "Start Free Trial",
-          subtext: "14-day full access trial. No card needed.",
+          subtext: "full access trial. No card needed.",
           link: SIGNUP_URL,
           infoLink: {
             text: "View Plans & Limits",

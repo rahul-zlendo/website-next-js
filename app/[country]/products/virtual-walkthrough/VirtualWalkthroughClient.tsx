@@ -33,8 +33,31 @@ interface VirtualWalkthroughClientProps {
 }
 
 export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }: VirtualWalkthroughClientProps) {
-    const [activeFaq, setActiveFaq] = useState<number | null>(null);
     const [isVideoOpen, setIsVideoOpen] = useState(false);
+    const [activeTourRoom, setActiveTourRoom] = useState<number>(0);
+    const isGlobal = country === 'global';
+    const plansPath = isGlobal ? '/plans' : `/${country}/plans`;
+
+    const sampleTourRooms = [
+        {
+            name: 'Living Room Hotspot',
+            camera: 'Eye-level 1.6m · 360° Panorama Node',
+            image: '/assets/virtual-walkthrough/hero-walkthrough.webp',
+            note: 'Click room hotspots in published tours to jump between spaces, or orbit freely in WebGL 3D mode.'
+        },
+        {
+            name: 'Kitchen & Dining Node',
+            camera: 'Eye-level 1.6m · 360° Panorama Node',
+            image: '/assets/interior-exterior/hero-interiors.webp',
+            note: 'Inspect cabinetry finishes, island clearances, and natural light angles from the center of the room.'
+        },
+        {
+            name: 'Exterior & Courtyard Node',
+            camera: 'Outdoor Path · 360° Panorama Node',
+            image: '/assets/interior-exterior/courtyard-zen.webp',
+            note: 'Step outside to review facade materials, patio seating, and garden pathways on the same tour link.'
+        }
+    ];
 
     return (
         <div className="bg-white text-[#222222] font-nunito selection:bg-zlendo-teal/20 selection:text-zlendo-teal">
@@ -84,21 +107,35 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                                     initial={{ opacity: 0, y: 15 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.3, duration: 0.6 }}
-                                    className="flex flex-wrap gap-6 pt-4"
+                                    className="space-y-3 pt-4"
                                 >
-                                    <a
-                                        href={SIGNUP_URL}
-                                        className="px-10 py-5 bg-zlendo-teal text-white rounded-xl font-bold text-xl shadow-[0_10px_30px_rgba(0,191,154,0.2)] hover:scale-[1.02] hover:bg-[#00a685] transition-all flex items-center justify-center gap-3"
-                                    >
-                                        Try now <ArrowRight className="w-5 h-5" />
-                                    </a>
-                                    <button
-                                        onClick={() => setIsVideoOpen(true)}
-                                        className="px-8 py-5 bg-white border border-black/5 text-[#111] rounded-xl font-bold text-xl hover:bg-slate-50 transition-all flex items-center justify-center gap-3 group shadow-sm"
-                                    >
-                                        <PlayCircle className="w-6 h-6 text-[#111] group-hover:scale-110 transition-transform" />
-                                        Watch Video
-                                    </button>
+                                    <div className="flex flex-wrap gap-4">
+                                        <a
+                                            href={SIGNUP_URL}
+                                            className="px-8 py-4 bg-zlendo-teal text-white rounded-xl font-bold text-lg shadow-[0_10px_30px_rgba(0,191,154,0.2)] hover:scale-[1.02] hover:bg-[#00a685] transition-all flex items-center justify-center gap-3"
+                                        >
+                                            Start Free Trial <ArrowRight className="w-5 h-5" />
+                                        </a>
+                                        <button
+                                            type="button"
+                                            onClick={() => setIsVideoOpen(true)}
+                                            className="px-7 py-4 bg-white border border-black/10 text-[#111] rounded-xl font-bold text-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-3 group shadow-sm"
+                                        >
+                                            <PlayCircle className="w-6 h-6 text-[#111] group-hover:scale-110 transition-transform" />
+                                            Watch Demo
+                                        </button>
+                                        <Link
+                                            href={plansPath}
+                                            className="px-6 py-4 bg-white border border-black/10 text-[#111] rounded-xl font-bold text-base hover:bg-slate-50 transition-all flex items-center justify-center"
+                                        >
+                                            Plans &amp; Limits
+                                        </Link>
+                                    </div>
+                                    <p className="text-xs font-bold text-slate-500">
+                                        {isGlobal
+                                            ? 'free trial: interactive 3D walkthrough previews & 1 active project (no card). Paid plans ($19/mo+) unlock shareable 360° client links, 4K/8K exports & MP4 flythroughs.'
+                                            : 'free trial: interactive 3D walkthrough previews & 1 active project (no card). Paid India plans (₹499/mo+) unlock shareable 360° client links, 4K/8K exports & MP4 flythroughs.'}
+                                    </p>
                                 </motion.div>
                             </div>
 
@@ -110,18 +147,18 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                             >
                                 <img
                                     src="/assets/virtual-walkthrough/hero-walkthrough.webp"
-                                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-[15s] group-hover:scale-105"
-                                    alt="Hyper-realistic virtual home walkthrough with photorealistic 8K textures"
+                                    className="absolute inset-0 w-full h-full object-cover"
+                                    alt="360-degree virtual home walkthrough preview"
                                 />
 
-                                <div className="absolute bottom-10 left-10 p-6 bg-white/90 backdrop-blur-xl border border-black/5 rounded-2xl shadow-xl">
-                                    <div className="flex items-center gap-4 mb-2">
-                                        <div className="w-10 h-10 rounded-full bg-zlendo-teal/10 flex items-center justify-center text-zlendo-teal">
+                                <div className="absolute bottom-8 left-8 right-8 sm:right-auto p-5 bg-white/95 backdrop-blur-xl border border-black/5 rounded-2xl shadow-xl">
+                                    <div className="flex items-center gap-4">
+                                        <div className="w-10 h-10 rounded-full bg-zlendo-teal/10 flex items-center justify-center text-zlendo-teal shrink-0">
                                             <Globe className="w-5 h-5" />
                                         </div>
                                         <div>
-                                            <p className="text-[#111] font-bold text-lg">Interactive 3D Mode</p>
-                                            <p className="text-[#666] text-sm font-medium">Drag to explore</p>
+                                            <p className="text-[#111] font-bold text-base">360° Tour Preview · Static Sample</p>
+                                            <p className="text-[#666] text-xs font-medium">Switch room hotspots below or watch the demo video</p>
                                         </div>
                                     </div>
                                 </div>
@@ -130,65 +167,95 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                     </div>
                 </section>
 
-                {/* 2. THREE PILLARS */}
-                <section className="py-12 lg:py-24 relative overflow-hidden bg-white">
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,191,154,0.02)_0%,transparent_70%)] pointer-events-none" />
-
-                    <div className="container-custom px-4 relative z-10">
-                        <div className="grid md:grid-cols-3 gap-8">
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6 }}
-                                className="bg-white p-12 rounded-[2.5rem] border border-black/[0.05] hover:border-zlendo-teal/30 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-all duration-300 group"
-                            >
-                                <div className="w-16 h-16 rounded-2xl bg-zlendo-teal/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                                    <Camera className="w-8 h-8 text-zlendo-teal" />
-                                </div>
-                                <h3 className="text-2xl font-black mb-4 text-[#111]">Intelligent Camera Generation</h3>
-                                <p className="text-[#666] font-medium leading-relaxed">
-                                    Our system employs an advanced and intelligent algorithm to autonomously generate cameras for the 360º Walkthroughs.
-                                </p>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: 0.1 }}
-                                className="bg-white p-12 rounded-[2.5rem] border border-black/[0.05] hover:border-blue-400/30 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-all duration-300 group"
-                            >
-                                <div className="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                                    <Globe className="w-8 h-8 text-blue-500" />
-                                </div>
-                                <h3 className="text-2xl font-black mb-4 text-[#111]">Seamless Virtual Tours</h3>
-                                <p className="text-[#666] font-medium leading-relaxed">
-                                    The interactive experience provides a genuine feel for the space, fostering a stronger emotional connection to your designs.
-                                </p>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: 0.2 }}
-                                className="bg-white p-12 rounded-[2.5rem] border border-black/[0.05] hover:border-purple-400/30 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-all duration-300 group"
-                            >
-                                <div className="w-16 h-16 rounded-2xl bg-purple-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                                    <Sparkles className="w-8 h-8 text-purple-500" />
-                                </div>
-                                <h3 className="text-2xl font-black mb-4 text-[#111]">Realistic Visualization</h3>
-                                <p className="text-[#666] font-medium leading-relaxed">
-                                    Clients can view realistic lighting, textures, and spatial arrangements, enabling them to make well-informed decisions.
-                                </p>
-                            </motion.div>
+                {/* 2. SUPPORTED WALKTHROUGH MODES & INTERACTIVE HOTSPOT SAMPLE (P13-03 & P13-04) */}
+                <section className="py-14 lg:py-20 bg-white border-t border-black/5">
+                    <div className="container-custom px-4 max-w-6xl mx-auto">
+                        <div className="text-center max-w-3xl mx-auto mb-12">
+                            <span className="text-xs font-black uppercase tracking-widest text-zlendo-teal block mb-2">
+                                Four Supported Output Modes
+                            </span>
+                            <h2 className="text-3xl md:text-4xl font-black text-[#111] mb-4">
+                                360° Hotspots, Free-Walk 3D, Video &amp; Headset VR
+                            </h2>
+                            <p className="text-base md:text-lg text-[#666] font-medium">
+                                Choose the navigation format that fits your review—each output is generated from the same Zlendo 3D residence project.
+                            </p>
                         </div>
 
-                        <div className="text-center mt-16">
-                            <a href={SIGNUP_URL} className="inline-flex items-center gap-2 text-zlendo-teal font-black hover:text-[#00a685] transition-colors group">
-                                Try now <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </a>
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+                            {[
+                                {
+                                    icon: Camera,
+                                    title: '360° Panorama Hotspots',
+                                    desc: 'Pre-rendered 360° camera nodes per room; click hotspots to jump room-to-room in any browser.'
+                                },
+                                {
+                                    icon: Globe,
+                                    title: 'Interactive 3D Free-Walk',
+                                    desc: 'Real-time WebGL first-person and orbit navigation inside the 3D editor on desktop & mobile.'
+                                },
+                                {
+                                    icon: Video,
+                                    title: 'Guided Video Flythrough',
+                                    desc: 'Automated camera path exported as shareable MP4 video on paid plans.'
+                                },
+                                {
+                                    icon: Eye,
+                                    title: 'Headset VR (WebXR)',
+                                    desc: 'Open published tour links inside supported VR headsets such as Meta Quest.'
+                                }
+                            ].map((mode, idx) => (
+                                <div key={idx} className="p-6 rounded-3xl bg-[#FAFAFC] border border-black/5">
+                                    <div className="w-11 h-11 rounded-xl bg-zlendo-teal/10 text-zlendo-teal flex items-center justify-center mb-4">
+                                        <mode.icon className="w-5 h-5" />
+                                    </div>
+                                    <h3 className="text-lg font-black text-[#111] mb-2">{mode.title}</h3>
+                                    <p className="text-sm text-[#666] font-medium leading-relaxed">{mode.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Interactive Room-to-Room Hotspot Sample */}
+                        <div className="bg-[#FAFAFC] rounded-[2.5rem] p-6 md:p-10 border border-black/5">
+                            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                                <div>
+                                    <span className="text-xs font-black uppercase tracking-widest text-zlendo-teal block mb-1">
+                                        Interactive Sample · Room Hotspot Switcher
+                                    </span>
+                                    <h3 className="text-2xl font-black text-[#111]">
+                                        {sampleTourRooms[activeTourRoom].name}
+                                    </h3>
+                                </div>
+                                <div className="flex flex-wrap gap-2" role="tablist" aria-label="Sample tour room hotspots">
+                                    {sampleTourRooms.map((room, idx) => (
+                                        <button
+                                            key={idx}
+                                            type="button"
+                                            role="tab"
+                                            aria-selected={activeTourRoom === idx}
+                                            onClick={() => setActiveTourRoom(idx)}
+                                            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-zlendo-teal ${activeTourRoom === idx
+                                                    ? 'bg-zlendo-teal text-white shadow-md'
+                                                    : 'bg-white text-[#333] border border-black/10 hover:bg-slate-100'
+                                                }`}
+                                        >
+                                            {room.name}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden bg-slate-900 mb-4">
+                                <img
+                                    src={sampleTourRooms[activeTourRoom].image}
+                                    alt={sampleTourRooms[activeTourRoom].name}
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600">
+                                <span>{sampleTourRooms[activeTourRoom].camera}</span>
+                                <span>{sampleTourRooms[activeTourRoom].note}</span>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -212,28 +279,28 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                                 {[
                                     {
                                         step: "1",
-                                        title: "Detailed Design Assessment",
-                                        desc: "Analyze designs from every angle with 360 Walkthroughs, identifying potential areas for improvement. Evaluate spatial flow, furniture placement, and overall aesthetics to refine your work to perfection."
+                                        title: "Open Your 3D Floor Planner Project",
+                                        desc: "Prerequisite: start with any completed or in-progress 3D home layout in Zlendo Realty’s Floor Planner (or convert a 2D plan first)."
                                     },
                                     {
                                         step: "2",
-                                        title: "Enhance Client Communication",
-                                        desc: "Eliminate misunderstandings and bridge the gap between imagination and reality. Clearly communicate design intent with 360 Walkthroughs, leaving clients impressed and confident in your abilities."
+                                        title: "Place or Auto-Arrange 360° Cameras",
+                                        desc: "Use auto-placement to drop eye-level camera nodes at room centers and doorways, or adjust camera height and orientation manually."
                                     },
                                     {
                                         step: "3",
-                                        title: "Time and Cost Efficiency",
-                                        desc: "Minimize the need for physical prototypes or lengthy presentations. 360 Walkthroughs reduce unnecessary revisions, saving valuable time and resources. Focus more on your creativity and less on cumbersome processes."
+                                        title: "Generate Panoramas or Video Path",
+                                        desc: "Process 360° panorama nodes in the cloud (~30–90 seconds per room depending on lighting) or select a guided flythrough path."
                                     },
                                     {
                                         step: "4",
-                                        title: "Intelligent Camera Arrangement",
-                                        desc: "Optimize the viewer's experience with automatically arranged cameras in 360 Walkthroughs. Our intelligent algorithm ensures that the cameras are strategically placed to showcase your designs effectively."
+                                        title: "Publish & Share Private Tour Link",
+                                        desc: "Publish a lightweight browser link for desktop, mobile, or WebXR headset viewing, with private link access controls."
                                     },
                                     {
                                         step: "5",
-                                        title: "Futuristic Design Showcase",
-                                        desc: "Experience the future of interior design visualization with 360 Walkthroughs. Elevate your professional journey, impress clients, and revolutionize the way you bring ideas to life."
+                                        title: "Republish After Design Revisions",
+                                        desc: "Live 3D editor views update immediately; click Republish after layout or finish changes to refresh published 360° nodes."
                                     }
                                 ].map((item, i) => (
                                     <motion.div
@@ -288,38 +355,28 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                                         {[
                                             {
                                                 step: "Setup",
-                                                old: "Install heavy software on expensive workstations",
-                                                new: "Open a browser on any device. No installs needed."
+                                                old: "Install heavy desktop VR/BIM tools on workstations",
+                                                new: "Open a browser on desktop, mobile, or WebXR headset"
                                             },
                                             {
-                                                step: "Realism",
-                                                old: "Hours tweaking textures, lighting, and materials",
-                                                new: "Automatic photorealism handled by AI"
+                                                step: "Camera Pathing",
+                                                old: "Manually keyframe camera paths for hours",
+                                                new: "Auto-placed room hotspots + presets (~1–2 min setup)"
                                             },
                                             {
-                                                step: "Render time",
-                                                old: "30 min to several hours per image",
-                                                new: "Under 10 seconds per image"
+                                                step: "360° Generation",
+                                                old: "Tie up local GPU workstations for hours",
+                                                new: "Cloud 360° panorama nodes (~30–90s per room)"
                                             },
                                             {
-                                                step: "Getting unstuck",
-                                                old: "Post on forums, hope for a reply one day",
-                                                new: "Instant live chat and expert email support"
+                                                step: "Client Sharing",
+                                                old: "Send multi-GB executable or video files",
+                                                new: "Share a private browser link with access controls"
                                             },
                                             {
-                                                step: "Edits",
-                                                old: "Change the model, re-render the whole scene",
-                                                new: "Type \"change siding to bleached oak\""
-                                            },
-                                            {
-                                                step: "Post-processing",
-                                                old: "Hours spent in Photoshop for touch-ups",
-                                                new: "Professional enhancement in one click"
-                                            },
-                                            {
-                                                step: "Animation",
-                                                old: "Hours setting up complex camera paths",
-                                                new: "Select camera presets, ready in 90s"
+                                                step: "Revisions",
+                                                old: "Re-export the entire scene from scratch",
+                                                new: "Edit 3D model and republish updated room nodes"
                                             }
                                         ].map((row, i) => (
                                             <tr key={i} className="group hover:bg-[#FAFAFC]/50 transition-colors">
@@ -354,16 +411,27 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                             viewport={{ once: true }}
                             className="bg-gradient-to-b from-zlendo-teal/10 to-transparent border border-zlendo-teal/20 max-w-5xl mx-auto rounded-[3rem] p-8 md:p-24 relative overflow-hidden"
                         >
-                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-8 relative z-10 text-[#111] leading-tight">
-                                Start creating stunning <br className="hidden md:block" />visual representations of your ideas today!
-                            {country === 'in' && <span className="sr-only"> (India)</span>}</h2>
-                            <div className="flex justify-center relative z-10 pt-4">
+                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 relative z-10 text-[#111] leading-tight">
+                                Start creating interactive <br className="hidden md:block" />360° property walkthroughs today.
+                            </h2>
+                            <p className="text-base md:text-lg text-[#555] font-medium max-w-2xl mx-auto mb-8 relative z-10">
+                                {isGlobal
+                                    ? 'free trial includes interactive 3D walkthrough previews & 1 active project. Paid plans ($19/mo+) unlock shareable 360° client links, 4K/8K exports & MP4 flythroughs.'
+                                    : 'free trial includes interactive 3D walkthrough previews & 1 active project. Paid India plans (₹499/mo+) unlock shareable 360° client links, 4K/8K exports & MP4 flythroughs.'}
+                            </p>
+                            <div className="flex flex-wrap justify-center gap-4 relative z-10 pt-2">
                                 <a
                                     href={SIGNUP_URL}
-                                    className="px-12 py-5 bg-[#111] text-white rounded-xl font-bold text-xl hover:bg-[#333] transition-all flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1"
+                                    className="px-10 py-4 bg-[#111] text-white rounded-xl font-bold text-lg hover:bg-[#333] transition-all flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(0,0,0,0.1)]"
                                 >
-                                    Try now
+                                    Start Free Trial
                                 </a>
+                                <Link
+                                    href={plansPath}
+                                    className="px-8 py-4 bg-white text-[#111] border border-black/10 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all"
+                                >
+                                    Compare Plans &amp; Limits
+                                </Link>
                             </div>
                         </motion.div>
                     </div>
@@ -374,7 +442,7 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                     <div className="container-custom px-6 max-w-3xl mx-auto">
                         <h2 className="text-3xl md:text-5xl font-black text-center text-[#111] mb-12">
                             {cms?.faqTitle || 'Frequently Asked Questions'}
-                        {country === 'in' && <span className="sr-only"> (India)</span>}</h2>
+                            {country === 'in' && <span className="sr-only"> (India)</span>}</h2>
                         <FaqAccordion
                             faqs={resolvedFaqs && resolvedFaqs.length > 0 ? resolvedFaqs : [
                                 {

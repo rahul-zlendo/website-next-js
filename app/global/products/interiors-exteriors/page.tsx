@@ -110,8 +110,8 @@ const FAQS = [
         answer: 'No. Cultural elements such as courtyards, traditional porches, or Vastu directional orientation checks are completely optional design inputs. Separate Vastu spatial zoning checks are available in our dedicated AI Vastu tool as visual guidance only and do not represent certified structural, energy, or municipal bylaw compliance.'
     },
     {
-        question: 'What is included in the 14-day free trial, and what are the plan limits?',
-        answer: 'The 14-day free trial includes full interior and exterior 3D editing, regional material/foliage presets, daylight mood previews, and 1 active preview project with no credit card required. High-resolution 4K render downloads, DXF/CAD exports, and unlimited active projects require a paid subscription starting at $19/month (details on /plans).'
+        question: 'What is included in the free trial, and what are the plan limits?',
+        answer: 'The free trial includes full interior and exterior 3D editing, regional material/foliage presets, daylight mood previews, and 1 active preview project with no credit card required. High-resolution 4K render downloads, DXF/CAD exports, and unlimited active projects require a paid subscription starting at $19/month (details on /plans).'
     }
 ];
 
@@ -138,7 +138,7 @@ export default function InteriorsExteriorsPage() {
             price: '0',
             priceCurrency: 'USD',
             description:
-                '14-day free trial with full interior/exterior modeling and 1 active project preview (no credit card required). Paid plans with 4K renders and CAD exports start at $19/mo (see /plans).'
+                'free trial with full interior/exterior modeling and 1 active project preview (no credit card required). Paid plans with 4K renders and CAD exports start at $19/mo (see /plans).'
         },
         creator: { '@type': 'Organization', name: 'Zlendo Realty', url: 'https://zlendorealty.com' },
         publisher: { '@type': 'Organization', name: 'Zlendo Realty', url: 'https://zlendorealty.com' },
@@ -224,7 +224,7 @@ export default function InteriorsExteriorsPage() {
                                             href={SIGNUP_URL}
                                             className="inline-flex items-center justify-center px-8 py-4 bg-[#111111] text-white rounded-xl font-bold text-lg hover:bg-[#333333] transition-all gap-3 group shadow-[0_10px_30px_rgba(0,0,0,0.1)]"
                                         >
-                                            Start 14-Day Free Trial <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                            Start Free Trial <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                         </a>
                                         <Link
                                             href="/plans"
@@ -234,7 +234,7 @@ export default function InteriorsExteriorsPage() {
                                         </Link>
                                     </div>
                                     <p className="text-xs font-bold text-slate-500">
-                                        14-day free trial · 1 active project preview · No credit card required. Paid 4K/CAD plans from $19/mo.
+                                        free trial · 1 active project preview · No credit card required. Paid 4K/CAD plans from $19/mo.
                                     </p>
                                 </motion.div>
                             </div>
@@ -362,11 +362,10 @@ export default function InteriorsExteriorsPage() {
                                                 role="tab"
                                                 aria-selected={isSelected}
                                                 onClick={() => setSelectedRegionId(preset.id)}
-                                                className={`w-full text-left px-5 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-between border focus:outline-none focus-visible:ring-2 focus-visible:ring-zlendo-teal ${
-                                                    isSelected
+                                                className={`w-full text-left px-5 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-between border focus:outline-none focus-visible:ring-2 focus-visible:ring-zlendo-teal ${isSelected
                                                         ? 'bg-zlendo-teal text-white border-zlendo-teal shadow-lg shadow-zlendo-teal/20'
                                                         : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
-                                                }`}
+                                                    }`}
                                             >
                                                 <span>{preset.label}</span>
                                                 <span className={`text-[11px] uppercase tracking-wider ${isSelected ? 'text-white/90' : 'text-slate-400'}`}>
@@ -490,7 +489,7 @@ export default function InteriorsExteriorsPage() {
                                         <div>
                                             <div className="font-black text-[#111] text-lg">Clear Plan Entitlements</div>
                                             <div className="text-sm text-[#666] font-medium">
-                                                14-day free trial includes full editing &amp; 1 active preview project. Paid plans ($19/mo+) unlock 4K export &amp; CAD DXF downloads.
+                                                free trial includes full editing &amp; 1 active preview project. Paid plans ($19/mo+) unlock 4K export &amp; CAD DXF downloads.
                                             </div>
                                         </div>
                                     </li>

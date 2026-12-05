@@ -25,7 +25,7 @@ export function getSmartWizardFaqs(region: Region = 'global') {
     },
     {
       q: 'Is the Smart Wizard free to use?',
-      a: 'Yes, comparing all five layout concepts, exploring trade-offs, and calculating footprint summaries is 100% free with no account or credit card required. Creating detailed 2D/3D floor plans and exporting CAD files can be done separately with a Zlendo Realty 14-day free trial.'
+      a: 'Yes, comparing all five layout concepts, exploring trade-offs, and calculating footprint summaries is 100% free with no account or credit card required. Creating detailed 2D/3D floor plans and exporting CAD files can be done separately with a Zlendo Realty free trial.'
     },
     {
       q: 'What information carries over when I create a project in the app?',
