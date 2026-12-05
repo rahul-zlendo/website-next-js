@@ -11,6 +11,7 @@ import {
 import { SIGNUP_URL } from '@/lib/constants/urls';
 import { urlFor } from '@/lib/sanity/image';
 import { correctLegacyProductCopy } from '@/lib/seo/product-copy';
+import RoomStylerGuide from '@/components/products/RoomStylerGuide';
 
 const ScandinavianImg = '/assets/room-styler/scandinavian.webp';
 const UploadRoomImg = '/assets/2d-to-3d/upload-floorplan.webp';
@@ -159,6 +160,8 @@ export default function RoomStylerClient({
                     </div>
                 </div>
             </section>
+
+            <RoomStylerGuide market={isIndiaSite ? 'in' : 'global'} />
 
             {/* 4. FAQ */}
             <section className="py-16 bg-white">
