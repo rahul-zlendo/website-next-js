@@ -345,7 +345,7 @@ export default async function Page() {
   const ctaTitle = cms?.ctaTitle ?? 'Start designing your house with Zlendo Realty';
   const ctaSubtitle = cms?.ctaSubtitle ?? 'Draw a floor plan and create a 3D home design in 10 min.';
   const ctaButtonLabel = cms?.ctaButtonLabel ?? 'Get Started For Free';
-  const howToTitle = cms?.howToSectionTitle ?? 'How to design a home online for free';
+  const howToTitle = cms?.howToSectionTitle ?? 'How to design your home online, step by step';
 
   const templatesTitle = cms?.templatesSectionTitle;
   const templatesHighlight = cms?.templatesSectionTitleHighlight;
