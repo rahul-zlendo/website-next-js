@@ -268,7 +268,7 @@ const GlobalRoomStylerPage = async () => {
           },
           {
             question: "What is included in the free trial, and what are the plan limits?",
-            answer: "The 14-day free trial includes full room styling access, interactive WebGL 3D walkthrough previews, and 1 active project with no credit card required. Production 4K high-resolution rendering, CAD exports, and unlimited projects require an active Pro subscription ($19/mo or equivalent, viewable at /plans)."
+            answer: "The free trial includes full room styling access, interactive WebGL 3D walkthrough previews, and 1 active project with no credit card required. Production 4K high-resolution rendering, CAD exports, and unlimited projects require an active Pro subscription ($19/mo or equivalent, viewable at /plans)."
           },
           {
             question: "Can I customize the furniture layout and materials after restyling?",
@@ -282,7 +282,7 @@ const GlobalRoomStylerPage = async () => {
         subheading: "Visualize endless interior combinations before purchasing or renovating.",
         primaryCta: {
           text: "Start Free Trial",
-          subtext: "14-day trial with full styling access. No card needed.",
+          subtext: "trial with full styling access. No card needed.",
           link: SIGNUP_URL
         },
         secondaryCta: {
@@ -309,7 +309,7 @@ const GlobalRoomStylerPage = async () => {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD",
-        "description": "14-day free trial with full styling access and interactive 3D preview. Paid 4K export plans start at $19/mo (details on /plans)."
+        "description": "free trial with full styling access and interactive 3D preview. Paid 4K export plans start at $19/mo (details on /plans)."
       },
       "creator": {
         "@type": "Organization",
@@ -342,7 +342,7 @@ const GlobalRoomStylerPage = async () => {
           {/* Main Room Styling Showcase: Hero, Styling Steps, and Feature Details */}
           {fallbackSections.length > 0 && <SectionRenderer sections={[fallbackSections[0]]} />}
           {fallbackSections.length > 1 && <SectionRenderer sections={fallbackSections.slice(1, 4)} />}
-          
+
           {/* Same-Room Multi-Style Demonstration */}
           <RoomStyleComparisonSection />
 
@@ -376,7 +376,7 @@ const GlobalRoomStylerPage = async () => {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD",
-      "description": "14-day free trial with full styling access and interactive 3D preview. Paid 4K export plans start at $19/mo (details on /plans)."
+      "description": "free trial with full styling access and interactive 3D preview. Paid 4K export plans start at $19/mo (details on /plans)."
     },
     "creator": {
       "@type": "Organization",

@@ -114,7 +114,7 @@ export default function TwoDToThreeDPage() {
     },
     {
       question: "What is included in the free trial, and what are the plan limits?",
-      answer: "The 14-day free trial includes full 2D layout uploading, automated 3D wall and opening generation, standard interactive 3D walkthrough previews, and 1 active project with no credit card required. Production 4K photorealistic rendering, DXF vector CAD exports, and unlimited projects require an active Pro or Enterprise plan."
+      answer: "The free trial includes full 2D layout uploading, automated 3D wall and opening generation, standard interactive 3D walkthrough previews, and 1 active project with no credit card required. Production 4K photorealistic rendering, DXF vector CAD exports, and unlimited projects require an active Pro or Enterprise plan."
     },
     {
       question: "Can I customize the 3D model after conversion?",
@@ -155,7 +155,7 @@ export default function TwoDToThreeDPage() {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD",
-      "description": "14-day free trial with full drafting and 3D preview access. No credit card required."
+      "description": "free trial with full drafting and 3D preview access. No credit card required."
     },
     "creator": {
       "@type": "Organization",
@@ -637,7 +637,7 @@ export default function TwoDToThreeDPage() {
                 href={SIGNUP_URL}
                 className="inline-flex items-center gap-3 px-12 py-6 bg-zlendo-teal text-white font-black text-2xl rounded-full hover:bg-white hover:text-black transition-all duration-300 shadow-[0_0_40px_rgba(0,191,154,0.3)] hover:scale-105"
               >
-                Start 14-Day Free Trial
+                Start Free Trial
               </a>
               <Link
                 href="/plans"

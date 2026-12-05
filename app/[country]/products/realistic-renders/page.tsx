@@ -26,7 +26,7 @@ export async function generateMetadata(
     title,
     description:
       data?.seoDescription ||
-      'Generate 1080p, 4K, and 8K cloud architectural renders with PBR materials and daylight mood previews. Start a 14-day free trial with India plans from ₹499/mo.',
+      'Generate 1080p, 4K, and 8K cloud architectural renders with PBR materials and daylight mood previews. Start a free trial with India plans from ₹499/mo.',
     path,
     ogImage: {
       url: 'https://zlendorealty.com/images/products/luxury-modern-interior.webp',
@@ -50,29 +50,29 @@ export default async function RealisticRendersPage({ params }: PageProps) {
     q: f.question,
     a: f.answer
   })) || [
-    {
-      q: 'What file formats and inputs are supported?',
-      a: 'You can render directly from any Zlendo Realty 3D Floor Planner project, or upload 2D floor plans and sketches in JPG, PNG, or PDF format to convert into 3D first. Direct native imports for DWG, SketchUp, Revit, Archicad, and Rhino are planned and not yet supported.'
-    },
-    {
-      q: 'How long do renders take at each resolution?',
-      a: 'Cloud render times depend on target resolution, scene complexity, and queue load: Standard 1080p previews take ~15–30 seconds, 4K Ultra-HD renders take ~1–2 minutes, and 8K presentation renders take ~3–5 minutes.'
-    },
-    {
-      q: 'What is included in the 14-day free trial, and what are the commercial rights?',
-      a: isGlobal
-        ? 'The 14-day free trial includes standard 1080p cloud previews and 1 active project (no credit card required, for personal evaluation). Paid plans ($19/mo+) unlock watermark-free 4K/8K downloads and full commercial usage rights (see /plans).'
-        : 'The 14-day free trial includes standard 1080p cloud previews and 1 active project (no credit card required, for personal evaluation). Paid India plans starting at ₹499/mo unlock watermark-free 4K/8K downloads and full commercial usage rights for marketing and client presentations (see /in/plans).'
-    },
-    {
-      q: 'Do renders include daylight and shadow previews, and are they physically measured?',
-      a: 'Yes, you can preview morning, daytime, golden hour, and evening lighting moods with directional shadows. These are visual presentation previews rather than engineered photometric lux or thermal energy calculations.'
-    },
-    {
-      q: 'Can I generate renders for every room and download them?',
-      a: 'Yes. You can render individual rooms or full residential interiors/exteriors and download 1080p trial previews or watermark-free 4K/8K stills on paid plans.'
-    }
-  ];
+      {
+        q: 'What file formats and inputs are supported?',
+        a: 'You can render directly from any Zlendo Realty 3D Floor Planner project, or upload 2D floor plans and sketches in JPG, PNG, or PDF format to convert into 3D first. Direct native imports for DWG, SketchUp, Revit, Archicad, and Rhino are planned and not yet supported.'
+      },
+      {
+        q: 'How long do renders take at each resolution?',
+        a: 'Cloud render times depend on target resolution, scene complexity, and queue load: Standard 1080p previews take ~15–30 seconds, 4K Ultra-HD renders take ~1–2 minutes, and 8K presentation renders take ~3–5 minutes.'
+      },
+      {
+        q: 'What is included in the free trial, and what are the commercial rights?',
+        a: isGlobal
+          ? 'The free trial includes standard 1080p cloud previews and 1 active project (no credit card required, for personal evaluation). Paid plans ($19/mo+) unlock watermark-free 4K/8K downloads and full commercial usage rights (see /plans).'
+          : 'The free trial includes standard 1080p cloud previews and 1 active project (no credit card required, for personal evaluation). Paid India plans starting at ₹499/mo unlock watermark-free 4K/8K downloads and full commercial usage rights for marketing and client presentations (see /in/plans).'
+      },
+      {
+        q: 'Do renders include daylight and shadow previews, and are they physically measured?',
+        a: 'Yes, you can preview morning, daytime, golden hour, and evening lighting moods with directional shadows. These are visual presentation previews rather than engineered photometric lux or thermal energy calculations.'
+      },
+      {
+        q: 'Can I generate renders for every room and download them?',
+        a: 'Yes. You can render individual rooms or full residential interiors/exteriors and download 1080p trial previews or watermark-free 4K/8K stills on paid plans.'
+      }
+    ];
 
   const faqSchema = {
     '@context': 'https://schema.org/',
@@ -105,8 +105,8 @@ export default async function RealisticRendersPage({ params }: PageProps) {
       price: '0',
       priceCurrency: isGlobal ? 'USD' : 'INR',
       description: isGlobal
-        ? '14-day free trial with standard 1080p cloud previews and 1 active project (no credit card required). Paid plans with 4K/8K watermark-free exports and commercial rights start at $19/mo (see /plans).'
-        : '14-day free trial with standard 1080p cloud previews and 1 active project (no credit card required). Paid India plans with 4K/8K watermark-free exports and commercial rights start at ₹499/mo (see /in/plans).'
+        ? 'free trial with standard 1080p cloud previews and 1 active project (no credit card required). Paid plans with 4K/8K watermark-free exports and commercial rights start at $19/mo (see /plans).'
+        : 'free trial with standard 1080p cloud previews and 1 active project (no credit card required). Paid India plans with 4K/8K watermark-free exports and commercial rights start at ₹499/mo (see /in/plans).'
     },
     creator: {
       '@type': 'Organization',

@@ -88,7 +88,7 @@ export default function RealisticRendersClient({ cms, country = 'in', resolvedFa
             title: 'Standard Preview',
             resolution: '1080p (Full HD)',
             time: '~15–30 Seconds',
-            useCase: 'Quick layout & lighting checks · 14-day trial (watermarked)',
+            useCase: 'Quick layout & lighting checks · trial (watermarked)',
             iconName: 'Monitor'
         },
         {
@@ -172,7 +172,7 @@ export default function RealisticRendersClient({ cms, country = 'in', resolvedFa
                                         href={SIGNUP_URL}
                                         className={`px-10 py-5 rounded-2xl font-black text-xl shadow-2xl hover:scale-105 transition-all flex items-center gap-2 ${timeOfDay === 'night' ? 'bg-white text-slate-900' : 'bg-zlendo-teal text-white shadow-zlendo-teal/30'}`}
                                     >
-                                        {cms?.heroCtaLabel || 'Start 14-Day Free Trial'} <ArrowRight className="w-5 h-5" />
+                                        {cms?.heroCtaLabel || 'Start Free Trial'} <ArrowRight className="w-5 h-5" />
                                     </a>
                                     <Link
                                         href={plansPath}
@@ -183,8 +183,8 @@ export default function RealisticRendersClient({ cms, country = 'in', resolvedFa
                                 </div>
                                 <p className={`text-xs font-bold ${timeOfDay === 'night' ? 'text-slate-300' : 'text-slate-600'}`}>
                                     {isGlobal
-                                        ? '14-day free trial: 1080p previews & 1 active project (no card). Paid plans ($19/mo+) unlock watermark-free 4K/8K exports & commercial rights.'
-                                        : '14-day free trial: 1080p previews & 1 active project (no card). Paid India plans (₹499/mo+) unlock watermark-free 4K/8K exports & commercial rights.'}
+                                        ? 'free trial: 1080p previews & 1 active project (no card). Paid plans ($19/mo+) unlock watermark-free 4K/8K exports & commercial rights.'
+                                        : 'free trial: 1080p previews & 1 active project (no card). Paid India plans (₹499/mo+) unlock watermark-free 4K/8K exports & commercial rights.'}
                                 </p>
                             </motion.div>
                         </div>
@@ -512,7 +512,7 @@ export default function RealisticRendersClient({ cms, country = 'in', resolvedFa
                                     href={SIGNUP_URL}
                                     className={`px-12 py-5 rounded-2xl font-black text-xl shadow-2xl hover:scale-105 transition-all text-center ${timeOfDay === 'night' ? 'bg-white text-slate-950' : 'bg-zlendo-teal text-white shadow-zlendo-teal/30'}`}
                                 >
-                                    {cms?.ctaLabel || 'Start 14-Day Free Trial'}
+                                    {cms?.ctaLabel || 'Start Free Trial'}
                                 </a>
                                 <Link
                                     href={plansPath}
@@ -523,8 +523,8 @@ export default function RealisticRendersClient({ cms, country = 'in', resolvedFa
                             </div>
                             <p className={`text-xs font-bold ${timeOfDay === 'night' ? 'text-slate-400' : 'text-slate-500'}`}>
                                 {isGlobal
-                                    ? '14-day free trial includes 1080p previews & 1 active project. Paid plans from $19/mo unlock 4K/8K watermark-free downloads & commercial rights.'
-                                    : '14-day free trial includes 1080p previews & 1 active project. Paid India plans from ₹499/mo unlock 4K/8K watermark-free downloads & commercial rights.'}
+                                    ? 'free trial includes 1080p previews & 1 active project. Paid plans from $19/mo unlock 4K/8K watermark-free downloads & commercial rights.'
+                                    : 'free trial includes 1080p previews & 1 active project. Paid India plans from ₹499/mo unlock 4K/8K watermark-free downloads & commercial rights.'}
                             </p>
                         </div>
                     </div>

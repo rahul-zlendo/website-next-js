@@ -69,7 +69,7 @@ const defaultFaqs = [
     },
     {
         q: "What is included in the free trial, and what are the plan limits?",
-        a: "The 14-day free trial gives full drafting access to all 2D layout tools, intelligent wall snapping, and real-time 3D conversions without requiring a credit card. Free accounts can draft and test unlimited floor plans in real-time. Production 4K renders, scaled DXF CAD vector exports, and multi-user collaboration require an active paid subscription (starting from ₹499/month in India). Full tier details are available on our /in/plans page."
+        a: "The free trial gives full drafting access to all 2D layout tools, intelligent wall snapping, and real-time 3D conversions without requiring a credit card. Free accounts can draft and test unlimited floor plans in real-time. Production 4K renders, scaled DXF CAD vector exports, and multi-user collaboration require an active paid subscription (starting from ₹499/month in India). Full tier details are available on our /in/plans page."
     },
     {
         q: "Does selecting a Vastu-compliant template guarantee statutory building approval?",
@@ -157,7 +157,7 @@ export default async function Page({ params }: Props) {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": isIndiaSite ? "INR" : "USD",
-            "description": "14-day free trial with full drafting access and no credit card required"
+            "description": "free trial with full drafting access and no credit card required"
         },
         "creator": {
             "@type": "Organization",

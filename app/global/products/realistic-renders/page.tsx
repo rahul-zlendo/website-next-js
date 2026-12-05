@@ -26,7 +26,7 @@ const RENDER_TIERS = [
         resolution: '1080p (Full HD)',
         processingTime: '~15–30 seconds',
         sceneComplexity: 'Single room or draft lighting check',
-        availability: '14-day free trial & all paid plans',
+        availability: 'free trial & all paid plans',
         rights: 'Personal evaluation (watermarked on trial)'
     },
     {
@@ -57,8 +57,8 @@ const FAQS = [
         a: 'Cloud render times depend on target resolution, scene complexity, and queue load: Standard 1080p previews typically complete in ~15–30 seconds, 4K Ultra-HD renders take ~1–2 minutes, and 8K presentation renders take ~3–5 minutes. Because processing runs on our cloud servers, you do not need a dedicated GPU.'
     },
     {
-        q: 'What is included in the 14-day free trial, and what are the commercial rights?',
-        a: 'The 14-day free trial includes standard 1080p cloud previews and 1 active project with no credit card required (for personal evaluation). Watermark-free 4K and 8K downloads with full commercial usage rights for client presentations and marketing require an active paid plan starting at $19/month (see /plans).'
+        q: 'What is included in the free trial, and what are the commercial rights?',
+        a: 'The free trial includes standard 1080p cloud previews and 1 active project with no credit card required (for personal evaluation). Watermark-free 4K and 8K downloads with full commercial usage rights for client presentations and marketing require an active paid plan starting at $19/month (see /plans).'
     },
     {
         q: 'What can AI prompt edits change, and what are their limits?',
@@ -90,7 +90,7 @@ export default function RealisticRendersPage() {
             price: '0',
             priceCurrency: 'USD',
             description:
-                '14-day free trial with standard 1080p cloud previews and 1 active project (no credit card required). Paid plans with 4K/8K watermark-free exports and commercial rights start at $19/mo (see /plans).'
+                'free trial with standard 1080p cloud previews and 1 active project (no credit card required). Paid plans with 4K/8K watermark-free exports and commercial rights start at $19/mo (see /plans).'
         },
         creator: { '@type': 'Organization', name: 'Zlendo Realty', url: 'https://zlendorealty.com' },
         publisher: { '@type': 'Organization', name: 'Zlendo Realty', url: 'https://zlendorealty.com' },
@@ -194,7 +194,7 @@ export default function RealisticRendersPage() {
                                             href={SIGNUP_URL}
                                             className="inline-flex items-center justify-center px-8 py-4 bg-[#111111] text-white rounded-xl font-bold text-lg hover:bg-[#333] transition-all gap-3 shadow-[0_20px_40px_rgba(0,0,0,0.1)]"
                                         >
-                                            Start 14-Day Free Trial <ArrowRight className="w-5 h-5" />
+                                            Start Free Trial <ArrowRight className="w-5 h-5" />
                                         </a>
                                         <Link
                                             href="/plans"
@@ -204,7 +204,7 @@ export default function RealisticRendersPage() {
                                         </Link>
                                     </div>
                                     <p className="text-xs font-bold text-slate-500">
-                                        14-day free trial: standard 1080p previews &amp; 1 active project (no credit card). Paid plans ($19/mo+) unlock 4K/8K watermark-free downloads &amp; commercial rights.
+                                        free trial: standard 1080p previews &amp; 1 active project (no credit card). Paid plans ($19/mo+) unlock 4K/8K watermark-free downloads &amp; commercial rights.
                                     </p>
                                 </motion.div>
                             </div>
@@ -441,7 +441,7 @@ export default function RealisticRendersPage() {
                                 Cloud architectural rendering, <br className="hidden md:block" /> built for every device.
                             </h2>
                             <p className="text-lg text-[#aaa] mb-10 relative z-10 font-medium max-w-2xl mx-auto">
-                                Start a 14-day free trial with 1080p previews and 1 active project—or upgrade to paid plans from $19/mo for watermark-free 4K/8K exports and full commercial rights.
+                                Start a free trial with 1080p previews and 1 active project—or upgrade to paid plans from $19/mo for watermark-free 4K/8K exports and full commercial rights.
                             </p>
 
                             <div className="relative z-10 flex flex-col sm:flex-row justify-center items-center gap-4">
@@ -449,7 +449,7 @@ export default function RealisticRendersPage() {
                                     href={SIGNUP_URL}
                                     className="w-full sm:w-auto px-10 py-4 bg-zlendo-teal text-white rounded-xl font-black text-lg hover:bg-[#00a685] transition-all shadow-[0_10px_30px_rgba(0,191,154,0.3)]"
                                 >
-                                    Start 14-Day Free Trial
+                                    Start Free Trial
                                 </a>
                                 <Link
                                     href="/plans"
