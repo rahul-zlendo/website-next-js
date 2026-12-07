@@ -272,7 +272,7 @@ export default function DesignTemplateGallery({
                                     className={`${item.colSpan} ${item.rowSpan} relative group rounded-[24px] md:rounded-[32px] overflow-hidden cursor-pointer shadow-lg block h-[260px] md:h-full`}
                                 >
                                     {item.img ? (
-                                        <img
+                                        <img loading="lazy" decoding="async"
                                             src={item.img}
                                             alt={item.title}
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
