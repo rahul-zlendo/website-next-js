@@ -42,10 +42,10 @@ const AiTransformation = () => {
                     onTouchMove={(e) => handleMove(e.touches[0].clientX)}
                 >
                     <div className="absolute inset-0">
-                        <img src="/assets/global/luxury-living-room.webp" className="w-full h-full object-cover pointer-events-none" alt="3D Render" />
+                        <img loading="lazy" decoding="async" src="/assets/global/luxury-living-room.webp" className="w-full h-full object-cover pointer-events-none" alt="3D Render" />
                     </div>
                     <div className="absolute inset-0 border-r-4 border-white/90" style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}>
-                        <img src="/assets/global/luxury-blueprint.webp" className="w-full h-full object-cover pointer-events-none" alt="2D Plan" />
+                        <img loading="lazy" decoding="async" src="/assets/global/luxury-blueprint.webp" className="w-full h-full object-cover pointer-events-none" alt="2D Plan" />
                     </div>
                     <div className="absolute top-0 bottom-0 w-1 flex items-center justify-center -ml-0.5 pointer-events-none" style={{ left: `${sliderPosition}%` }}>
                         <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-2xl border border-black/10">
@@ -92,7 +92,7 @@ const ImmersiveFeatures = () => {
                             transition={{ duration: 0.6 }}
                             className={`relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-video group ${i % 2 !== 0 ? 'order-1 lg:order-2' : 'order-2 lg:order-1'}`}
                         >
-                            <img src={feat.img} className="w-full h-full object-cover transition-transform duration-[10s] group-hover:scale-110" alt={feat.title} />
+                            <img loading="lazy" decoding="async" src={feat.img} className="w-full h-full object-cover transition-transform duration-[10s] group-hover:scale-110" alt={feat.title} />
                             <div className="absolute inset-0 flex items-center justify-center bg-black/10">
                                 <div className="w-24 h-24 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40">
                                     <feat.icon className={`w-10 h-10 text-white ${feat.icon === Play ? 'fill-white ml-2' : ''}`} />
@@ -335,7 +335,7 @@ const TabbedUseCases = () => {
                                 transition={{ duration: 0.4 }}
                                 className="absolute inset-0"
                             >
-                                <img src={tabs[activeTab].img} className="w-full h-full object-cover" alt={tabs[activeTab].name} />
+                                <img loading="lazy" decoding="async" src={tabs[activeTab].img} className="w-full h-full object-cover" alt={tabs[activeTab].name} />
                             </motion.div>
                         </AnimatePresence>
                     </div>
@@ -375,7 +375,7 @@ const VisualTestimonials = () => {
                             <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-zlendo-teal to-blue-400 mb-6">"One Tool That Turned Our Dream Home into Reality"</div>
                             <p className="text-lg text-slate-300 font-medium leading-relaxed mb-10">"The biggest advantage with Zlendo Realty is that I was able to combine multiple floor plan ideas and visualize them with realistic rendering. This made it much easier for my family to understand and agree on the final design."</p>
                             <div className="mt-auto flex items-center gap-4">
-                                <img src="/assets/global/rahul.webp" alt="Rahul R." className="w-16 h-16 rounded-full object-cover border-2 border-white/20 shadow-lg" />
+                                <img loading="lazy" decoding="async" src="/assets/global/rahul.webp" alt="Rahul R." className="w-16 h-16 rounded-full object-cover border-2 border-white/20 shadow-lg" />
                                 <div>
                                     <div className="font-black text-lg">Rahul R.</div>
                                     <div className="text-slate-400 font-bold text-sm uppercase tracking-wider">Product Manager, Computer & Network Security</div>
