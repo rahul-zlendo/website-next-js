@@ -96,6 +96,7 @@ const routes = [
   { path: '/services/virtual-walkthrough/consultation', priority: 0.7, changeFrequency: 'monthly' as const },
 
   // Landing / Campaign pages
+  { path: '/home-design/kerala', priority: 0.8, changeFrequency: 'weekly' as const, isIndiaOnly: true },
   { path: '/home-design/tamil-nadu', priority: 0.8, changeFrequency: 'weekly' as const, isIndiaOnly: true },
   { path: '/vastu-campaign', priority: 0.8, changeFrequency: 'weekly' as const, isIndiaOnly: true },
   { path: '/register', priority: 0.7, changeFrequency: 'monthly' as const },
