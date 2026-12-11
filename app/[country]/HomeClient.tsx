@@ -74,7 +74,7 @@ export default function HomeClient({
     const intelligenceAfter = cms?.intelligenceSectionTitleAfter ?? 'your dream home.';
     const intelligenceSubtitle = cms?.intelligenceSectionSubtitle ?? 'Swipe to explore how our 9D engine guarantees total peace of mind.';
 
-    const howToTitle = cms?.howToSectionTitle ?? 'How to design a home online for free';
+    const howToTitle = cms?.howToSectionTitle ?? 'How to design your home online, step by step';
     const howToSubtitle = cms?.howToSectionSubtitle ?? 'Design your 2BHK, pooja room, or bungalow easily with Zlendo Realty. Get Vastu-friendly plans & realistic 3D views!';
 
     const comparisonBadge = cms?.comparisonBadgeText ?? 'Peace of Mind';
@@ -380,8 +380,8 @@ export default function HomeClient({
                 <section className="container-custom mt-16 mb-16 md:mt-24 md:mb-24 px-4 text-center">
                     <div className="max-w-4xl mx-auto mb-6 md:mb-10">
                         <h2 className="text-3xl md:text-5xl font-black font-nunito text-zlendo-grey-dark mb-3 md:mb-4 leading-tight">
-                            A wide range of home design <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-zlendo-teal to-emerald-600">ideas available!</span>
+                            Home design templates <br />
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-zlendo-teal to-emerald-600">for every room</span>
                         </h2>
                         <p className="text-base md:text-lg text-zlendo-grey-medium font-bold opacity-70 mb-6 leading-relaxed max-w-3xl mx-auto">
                             Zlendo Realty provides thousands of ready-made design templates for living rooms, bedrooms, kitchens, and more — thoughtfully designed for modern Indian homes.

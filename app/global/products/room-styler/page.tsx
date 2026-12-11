@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { createPageMetadata } from '@/lib/seo/metadata';
 import { SIGNUP_URL } from '@/lib/config/env';
+import RoomStylerGuide from '@/components/products/RoomStylerGuide';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'AI Interior Design – Restyle Any Room Instantly',
@@ -346,6 +347,8 @@ const GlobalRoomStylerPage = async () => {
           {/* Same-Room Multi-Style Demonstration */}
           <RoomStyleComparisonSection />
 
+          <RoomStylerGuide market="global" />
+
           {/* Connected Spatial Workflows */}
           <ConnectedWorkflowsSection />
 
@@ -409,6 +412,7 @@ const GlobalRoomStylerPage = async () => {
         {sections.length > 0 && <SectionRenderer sections={[sections[0]]} />}
         {sections.length > 1 && <SectionRenderer sections={sections.slice(1, 4)} />}
         <RoomStyleComparisonSection />
+        <RoomStylerGuide market="global" />
         <ConnectedWorkflowsSection />
         <AiWorkflowsSection />
         {sections.length > 4 && <SectionRenderer sections={sections.slice(4)} />}
