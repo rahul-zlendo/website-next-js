@@ -32,8 +32,8 @@ interface DesignTemplateGalleryProps {
 }
 
 export default function DesignTemplateGallery({
-    title = "A wide range of home design",
-    titleHighlight = "ideas available!",
+    title = "Home design templates",
+    titleHighlight = "for every room",
     subtitle = "Looking for inspiration for your pooja room, balcony, or open-plan living area? Explore ready-made design templates for living rooms, bedrooms, kitchens, bathrooms, and more — thoughtfully designed for Indian homes and lifestyles.",
     buttonLabel = "View all templates",
     noDataText = "No designs available for this category."
