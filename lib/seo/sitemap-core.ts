@@ -66,6 +66,7 @@ const routes = [
 
   // Smart planning service
   { path: '/products/smart-wizard', priority: 0.9, changeFrequency: 'weekly' as const },
+  { path: '/products/smart-plan-approval-tn', priority: 0.8, changeFrequency: 'weekly' as const, isIndiaOnly: true },
 
   // Template pages
   { path: '/viewalltemplates', priority: 0.8, changeFrequency: 'daily' as const },

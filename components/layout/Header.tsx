@@ -87,6 +87,9 @@ const Header = ({ transparent = false, logoUrl }: HeaderProps) => {
         ] : []),
         { label: 'Realistic Renders', desc: 'Photorealistic lighting visualization', icon: Cpu, path: getPath('/products/realistic-renders') },
         { label: 'Virtual Walkthrough', desc: '8K Ultra-realistic experiences', icon: Video, path: getPath('/products/virtual-walkthrough') },
+        ...(isIndiaSite ? [
+             { label: 'Smart Plan Approval-TN', desc: 'TN building rules & DXF check', icon: CheckCircle, path: getPath('/products/smart-plan-approval-tn') },
+        ] : []),
         ...(!isIndiaSite ? [
             { label: 'See all Products', desc: 'Explore all our offerings', icon: ArrowRight, path: getPath('/products') }
         ] : []),
