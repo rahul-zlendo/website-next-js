@@ -236,11 +236,12 @@ export async function getSitemapData(region: 'global' | 'india') {
 
   // Blog and Campaign routes
   if (region === 'global') {
-    urls.push({
+    const blogIndexItem: SitemapItem = {
       url: `${BASE_URL}/blog`,
       changeFrequency: 'daily',
       priority: 0.8,
-    });
+    };
+    urls.push(blogIndexItem);
     urls.push({
       url: `${BASE_URL}/design-battle`,
       changeFrequency: 'weekly',
@@ -251,9 +252,13 @@ export async function getSitemapData(region: 'global' | 'india') {
     try {
       const posts = await readClient.fetch<{ slug: string; publishedAt?: string; updatedAt?: string }[]>(blogPostsSitemapQuery);
       for (const post of posts) {
+        const postDate = parseSafeDate(post.updatedAt) ?? parseSafeDate(post.publishedAt);
+        if (postDate && (!blogIndexItem.lastModified || postDate > blogIndexItem.lastModified)) {
+          blogIndexItem.lastModified = postDate;
+        }
         urls.push({
           url: `${BASE_URL}/blog/${post.slug}`,
-          lastModified: parseSafeDate(post.updatedAt) ?? parseSafeDate(post.publishedAt),
+          lastModified: postDate,
           changeFrequency: 'monthly',
           priority: 0.7,
         });
