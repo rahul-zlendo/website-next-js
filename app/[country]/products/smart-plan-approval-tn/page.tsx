@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       'Stop spending hours on manual CAD checks. Prepare Tamil Nadu residential building plans, check DXF drawings and review findings before submission with Zlendo Realty.',
     path,
     ogImage: {
-      url: 'https://zlendorealty.com/assets/floor-planner/drafting.webp',
+      url: 'https://zlendorealty.com/assets/smart-plan-approval-tn/dxf-scrutiny-report.webp',
       width: 1200,
       height: 675,
       alt: 'Zlendo Realty Smart Plan Approval Interface for Tamil Nadu building plans and DXF checks',

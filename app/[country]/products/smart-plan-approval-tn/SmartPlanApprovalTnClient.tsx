@@ -375,6 +375,94 @@ export default function SmartPlanApprovalTnClient({ faqs }: SmartPlanApprovalTnC
                     </div>
                 </section>
 
+                {/* 4.5. SMART PLAN APPROVAL WORKFLOWS */}
+                <section className="py-16 md:py-22 bg-white border-b border-slate-200/70">
+                    <div className="max-w-[1220px] mx-auto px-5 md:px-8">
+                        <div className="text-center max-w-[780px] mx-auto mb-12">
+                            <div className="text-zlendo-teal text-[13px] uppercase tracking-[1.5px] font-black mb-3">
+                                SMART PLAN APPROVAL WORKFLOWS
+                            </div>
+                            <h2 className="text-[30px] md:text-[44px] font-black tracking-tight leading-[1.1] text-zlendo-grey-dark">
+                                Three Ways to Prepare Your Building Plan for Tamil Nadu Approval
+                            </h2>
+                            <p className="text-[17px] text-zlendo-grey-medium font-medium mt-4 leading-relaxed">
+                                Whether you are creating a new floor plan, reviewing an existing CAD drawing or correcting building-rule issues, Zlendo Realty helps you prepare your DXF for the Tamil Nadu Single Window Portal workflow.
+                            </p>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-7">
+                            {[
+                                {
+                                    badge: '01 · Draw & Export',
+                                    title: '01 — Draw and Export a DXF',
+                                    desc: 'Create a new building plan directly in the Zlendo Realty editor. Configure your plot, floors, rooms, doors, windows, stairs and site details. Run the configured Tamil Nadu building-rule checks and review the scrutiny report before exporting your DXF.',
+                                    cta: 'Draw a Plan in Zlendo Realty',
+                                    image: '/assets/smart-plan-approval-tn/draw-and-export-dxf.webp',
+                                    alt: 'Zlendo Realty floor plan editor screenshot'
+                                },
+                                {
+                                    badge: '02 · Upload & Check',
+                                    title: '02 — Upload and Check an Existing DXF',
+                                    desc: 'Already have an AutoCAD or CAD drawing? Upload your DXF to check building rules, drawing layers, formatting issues and missing site information. Identify items marked Not Satisfied or Needs Data before proceeding.',
+                                    cta: 'Start a Plan Review',
+                                    image: '/assets/smart-plan-approval-tn/dxf-scrutiny-report.webp',
+                                    alt: 'DXF upload and scrutiny report screenshot'
+                                },
+                                {
+                                    badge: '03 · Modify & Recheck',
+                                    title: '03 — Modify, Recheck and Export',
+                                    desc: 'Correct the identified issues using the Zlendo Realty editor. Complete missing information, run the checks again, review the updated scrutiny report and export your revised DXF for the official portal process.',
+                                    cta: 'Refine Your Plan',
+                                    image: '/assets/Home-Page/3d-export-toolkit.webp',
+                                    alt: 'Corrected plan and DXF export screenshot'
+                                }
+                            ].map((card, idx) => (
+                                <motion.article
+                                    key={card.badge}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    whileHover={{ y: -5 }}
+                                    transition={{ duration: 0.45, delay: idx * 0.08 }}
+                                    className="bg-[#FAFAFC] border border-slate-200 rounded-3xl p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all"
+                                >
+                                    <div className="space-y-4">
+                                        <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-slate-200">
+                                            <img
+                                                src={card.image}
+                                                alt={card.alt}
+                                                className="w-full h-full object-cover"
+                                                loading="lazy"
+                                            />
+                                        </div>
+                                        <span className="inline-block text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-zlendo-teal/10 text-zlendo-teal">
+                                            {card.badge}
+                                        </span>
+                                        <h3 className="text-[20px] font-black text-zlendo-grey-dark leading-snug">
+                                            {card.title}
+                                        </h3>
+                                        <p className="text-[15px] text-zlendo-grey-medium font-medium leading-relaxed">
+                                            {card.desc}
+                                        </p>
+                                    </div>
+                                    <div className="pt-6">
+                                        <a
+                                            href={SIGNUP_URL}
+                                            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-zlendo-teal hover:bg-[#00a685] text-white rounded-xl font-black text-sm shadow-md shadow-zlendo-teal/15 transition-colors"
+                                        >
+                                            {card.cta} <ArrowRight className="w-4 h-4" />
+                                        </a>
+                                    </div>
+                                </motion.article>
+                            ))}
+                        </div>
+
+                        <p className="text-center mt-8 text-[13px] font-medium text-zlendo-grey-medium">
+                            Zlendo Realty supports pre-submission plan review and DXF preparation. Final statutory building plan approval remains with the competent authority.
+                        </p>
+                    </div>
+                </section>
+
                 {/* 5. PRE-SUBMISSION CHECKS & REPORT */}
                 <section id="checks" className="py-16 md:py-22 bg-white">
                     <div className="max-w-[1220px] mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
