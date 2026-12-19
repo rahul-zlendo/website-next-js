@@ -3,5 +3,16 @@
         "deploymentEnabled": {
             "*": true
         }
-    }
+    },
+    "headers": [
+        {
+            "source": "/_next/static/(.*)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        }
+    ]
 }
