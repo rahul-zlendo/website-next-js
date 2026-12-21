@@ -17,7 +17,7 @@ const BASE_URL = 'https://zlendorealty.com';
 const blogMetadata: Metadata = {
   title: 'Home Design Blog: Vastu, Interiors & AI Design | Zlendo',
   description:
-    'Home design, vastu, interiors, construction and AI design insights, tips and guides from the Zlendo Realty team to help you plan your perfect space.',
+    'Home design, vastu, interiors, construction and AI design insights, tips and guides from the Zlendo Realty team to help you plan your perfect home today.',
   alternates: {
     canonical: `${BASE_URL}/blog`,
     languages: {
@@ -28,7 +28,7 @@ const blogMetadata: Metadata = {
   openGraph: {
     title: 'Home Design Blog: Vastu, Interiors & AI Design | Zlendo',
     description:
-      'Home design, vastu, interiors, construction and AI design insights, tips and guides from the Zlendo Realty team to help you plan your perfect space.',
+      'Home design, vastu, interiors, construction and AI design insights, tips and guides from the Zlendo Realty team to help you plan your perfect home today.',
     url: `${BASE_URL}/blog`,
     siteName: 'Zlendo Realty',
     type: 'website',
