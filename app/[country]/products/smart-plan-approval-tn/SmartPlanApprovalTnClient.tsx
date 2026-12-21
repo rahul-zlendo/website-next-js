@@ -148,14 +148,14 @@ export default function SmartPlanApprovalTnClient({ faqs }: SmartPlanApprovalTnC
                             transition={{ duration: 0.55 }}
                         >
                             <div className="text-zlendo-teal text-[13px] uppercase tracking-[1.5px] font-black mb-4">
-                                Smart Plan Approval · Tamil Nadu
+                                Smart Plan Approval
                             </div>
                             <h1 className="text-[36px] sm:text-[50px] lg:text-[62px] font-black tracking-tight leading-[1.06] text-zlendo-grey-dark">
                                 Your plan review should take{' '}
                                 <span className="text-zlendo-teal">minutes, not hours.</span>
                             </h1>
                             <p className="text-[17px] md:text-[19px] text-zlendo-grey-medium font-medium max-w-[530px] my-6 leading-[1.6]">
-                                Already designing in AutoCAD? Stop manually cross-checking every building rule and drawing layer. Draw or upload a DXF, identify issues, and refine your plan for Tamil Nadu building plan approval—all in Zlendo Realty.
+                                Already designing in AutoCAD? Stop manually cross-checking every building rule and drawing layer. Draw or upload a DXF, identify issues, and refine your plan for building plan approval—all in Zlendo Realty.
                             </p>
                             <div className="flex flex-wrap gap-3">
                                 <a
@@ -251,7 +251,7 @@ export default function SmartPlanApprovalTnClient({ faqs }: SmartPlanApprovalTnC
                         {[
                             'For architects & CAD professionals',
                             'Existing DXF upload',
-                            'Tamil Nadu rule checks',
+                            'Rule checks',
                             'DXF export for portal workflow'
                         ].map((item) => (
                             <span key={item} className="inline-flex items-center gap-2">
@@ -352,7 +352,7 @@ export default function SmartPlanApprovalTnClient({ faqs }: SmartPlanApprovalTnC
                                 {
                                     icon: '⇩',
                                     title: 'Refine, recheck and export',
-                                    desc: 'Revise your plan, run the checks again and export the DXF for the Tamil Nadu Single Window Portal process.',
+                                    desc: 'Revise your plan, run the checks again and export the DXF for the Single Window Portal process.',
                                     cta: 'Prepare your DXF',
                                     href: SIGNUP_URL
                                 }
@@ -383,10 +383,10 @@ export default function SmartPlanApprovalTnClient({ faqs }: SmartPlanApprovalTnC
                                 SMART PLAN APPROVAL WORKFLOWS
                             </div>
                             <h2 className="text-[30px] md:text-[44px] font-black tracking-tight leading-[1.1] text-zlendo-grey-dark">
-                                Three Ways to Prepare Your Building Plan for Tamil Nadu Approval
+                                Three Ways to Prepare Your Building Plan for Approval
                             </h2>
                             <p className="text-[17px] text-zlendo-grey-medium font-medium mt-4 leading-relaxed">
-                                Whether you are creating a new floor plan, reviewing an existing CAD drawing or correcting building-rule issues, Zlendo Realty helps you prepare your DXF for the Tamil Nadu Single Window Portal workflow.
+                                Whether you are creating a new floor plan, reviewing an existing CAD drawing or correcting building-rule issues, Zlendo Realty helps you prepare your DXF for the Single Window Portal workflow.
                             </p>
                         </div>
 
@@ -395,7 +395,7 @@ export default function SmartPlanApprovalTnClient({ faqs }: SmartPlanApprovalTnC
                                 {
                                     badge: '01 · Draw & Export',
                                     title: '01 — Draw and Export a DXF',
-                                    desc: 'Create a new building plan directly in the Zlendo Realty editor. Configure your plot, floors, rooms, doors, windows, stairs and site details. Run the configured Tamil Nadu building-rule checks and review the scrutiny report before exporting your DXF.',
+                                    desc: 'Create a new building plan directly in the Zlendo Realty editor. Configure your plot, floors, rooms, doors, windows, stairs and site details. Run the configured building-rule checks and review the scrutiny report before exporting your DXF.',
                                     cta: 'Draw a Plan in Zlendo Realty',
                                     image: '/assets/smart-plan-approval-tn/draw-and-export-dxf.webp',
                                     alt: 'Zlendo Realty floor plan editor screenshot'
