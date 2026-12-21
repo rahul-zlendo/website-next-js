@@ -262,6 +262,103 @@ export default function SmartPlanApprovalTnClient({ faqs }: SmartPlanApprovalTnC
                     </div>
                 </div>
 
+                {/* 2.5. STATE-WISE PLAN APPROVAL AVAILABILITY */}
+                <section className="py-16 md:py-20 bg-[#FAFAFC] border-b border-slate-200/70">
+                    <div className="max-w-[1040px] mx-auto px-5 md:px-8">
+                        <div className="text-center max-w-[720px] mx-auto mb-12">
+                            <div className="text-zlendo-teal text-[13px] uppercase tracking-[1.5px] font-black mb-3">
+                                STATE-WISE PLAN APPROVAL
+                            </div>
+                            <h2 className="text-[30px] md:text-[42px] font-black tracking-tight leading-[1.1] text-zlendo-grey-dark">
+                                Smarter Building Plan Approvals Across India
+                            </h2>
+                            <p className="text-[17px] text-zlendo-grey-medium font-medium mt-4 leading-relaxed">
+                                Currently available for Tamil Nadu, with state-specific building-rule checks and DXF preparation. More Indian states coming soon.
+                            </p>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-7 items-stretch">
+                            {/* Tamil Nadu Card */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 18 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.45 }}
+                                className="bg-white rounded-3xl p-8 border-2 border-zlendo-teal shadow-sm flex flex-col justify-between space-y-6"
+                            >
+                                <div className="space-y-5">
+                                    <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" /> Available Now
+                                    </span>
+                                    <div>
+                                        <h3 className="text-[28px] font-black text-zlendo-grey-dark leading-tight">Tamil Nadu</h3>
+                                        <p className="text-sm text-zlendo-grey-medium font-medium mt-1">
+                                            State-specific plan approval workflow
+                                        </p>
+                                    </div>
+                                    <ul className="space-y-3 text-[15px] font-medium text-zlendo-grey-dark">
+                                        {[
+                                            'Building-rule checks',
+                                            'Plan scrutiny and rectification',
+                                            'TN SWP DXF preparation',
+                                            'Drawing layer validation'
+                                        ].map((item) => (
+                                            <li key={item} className="flex items-center gap-2.5">
+                                                <span className="text-zlendo-teal font-black">✓</span>
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <a
+                                    href={SIGNUP_URL}
+                                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-zlendo-teal hover:bg-[#00a685] text-white rounded-xl font-black text-base shadow-lg shadow-zlendo-teal/20 transition-all"
+                                >
+                                    Start Your Plan Review &rarr;
+                                </a>
+                            </motion.div>
+
+                            {/* More Indian States Card */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 18 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.45, delay: 0.08 }}
+                                className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6"
+                            >
+                                <div className="space-y-5">
+                                    <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700">
+                                        Coming Soon
+                                    </span>
+                                    <div>
+                                        <h3 className="text-[28px] font-black text-zlendo-grey-dark leading-tight">More Indian States</h3>
+                                        <p className="text-sm text-zlendo-grey-medium font-medium mt-1">
+                                            Expanding our state-wise coverage
+                                        </p>
+                                    </div>
+                                    <div className="flex flex-wrap gap-2">
+                                        {['State-specific rules', 'Drawing validation', 'DXF workflows'].map((tag) => (
+                                            <span key={tag} className="px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-bold text-zlendo-grey-dark">
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <p className="text-sm text-zlendo-grey-medium font-medium">
+                                        Support for additional states is planned.
+                                    </p>
+                                </div>
+                                <div className="w-full px-6 py-4 rounded-xl border border-dashed border-slate-300 text-center text-sm font-bold text-slate-400">
+                                    More states coming soon
+                                </div>
+                            </motion.div>
+                        </div>
+
+                        <p className="text-center mt-8 text-xs font-bold text-zlendo-grey-medium">
+                            State-specific support. Smarter plan preparation.
+                        </p>
+                    </div>
+                </section>
+
                 {/* 3. COMPARISON SECTION */}
                 <section className="py-16 md:py-22 bg-white">
                     <div className="max-w-[1220px] mx-auto px-5 md:px-8">
