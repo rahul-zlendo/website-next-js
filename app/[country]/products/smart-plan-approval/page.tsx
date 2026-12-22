@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { country } = await params;
   const isGlobal = country === 'global';
-  const path = isGlobal ? '/products/smart-plan-approval-tn' : `/${country}/products/smart-plan-approval-tn`;
+  const path = isGlobal ? '/products/smart-plan-approval' : `/${country}/products/smart-plan-approval`;
 
   return createPageMetadata({
     title: 'Tamil Nadu Building Plan Approval & DXF Check | Zlendo Realty',
