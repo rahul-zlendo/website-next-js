@@ -91,7 +91,7 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-zlendo-teal to-blue-500">
                                         Virtual Walkthroughs
                                     </span>
-                                    {country === 'in' && <span className="sr-only"> (India)</span>}
+                                    
                                 </motion.h1>
 
                                 <motion.p
@@ -268,7 +268,7 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                                 <h2 className="text-3xl md:text-[48px] font-black leading-[1.1] text-[#111] tracking-tighter">
                                     Experience the future of <br />
                                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-zlendo-teal to-[#111]">interior design.</span>
-                                    {country === 'in' && <span className="sr-only"> (India)</span>}
+                                    
                                 </h2>
                                 <p className="text-lg md:text-xl text-[#666] font-medium leading-relaxed">
                                     Empower yourself to showcase your designs with unparalleled realism and interactivity. Reveal the true potential of your concepts.
@@ -327,7 +327,7 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                 <section className="py-12 lg:py-24 bg-white">
                     <div className="container-custom px-4">
                         <div className="text-center mb-16">
-                            <h2 className="text-3xl md:text-5xl font-black text-[#111] mb-6">Stop wasting time. Start creating.{country === 'in' && <span className="sr-only"> (India)</span>}</h2>
+                            <h2 className="text-3xl md:text-5xl font-black text-[#111] mb-6">Stop wasting time. Start creating.</h2>
                             <p className="text-[#666] text-lg font-medium">Why top designers are ditching legacy tools for Zlendo Realty AI workflow.</p>
                         </div>
 
@@ -442,7 +442,7 @@ export default function VirtualWalkthroughClient({ cms, resolvedFaqs, country }:
                     <div className="container-custom px-6 max-w-3xl mx-auto">
                         <h2 className="text-3xl md:text-5xl font-black text-center text-[#111] mb-12">
                             {cms?.faqTitle || 'Frequently Asked Questions'}
-                            {country === 'in' && <span className="sr-only"> (India)</span>}</h2>
+                            </h2>
                         <FaqAccordion
                             faqs={resolvedFaqs && resolvedFaqs.length > 0 ? resolvedFaqs : [
                                 {

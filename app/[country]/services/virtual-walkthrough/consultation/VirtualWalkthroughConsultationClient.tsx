@@ -151,7 +151,7 @@ export default function VirtualWalkthroughConsultationClient() {
                                 <h1 className="text-3xl md:text-[44px] font-black text-zlendo-grey-dark leading-tight mb-6">
                                     Transform Your Floor Plan into an{' '}
                                     <span className="text-zlendo-teal italic">Immersive Virtual Walkthrough</span>
-                                {isIndiaSite && <span className="sr-only"> (India)</span>}</h1>
+                                </h1>
                                 <p className="text-lg text-zlendo-grey-medium font-medium mb-4 leading-relaxed">
                                     Bring your ideas to life with professional Virtual Walkthrough Services from Zlendo Realty.
                                 </p>
@@ -199,7 +199,7 @@ export default function VirtualWalkthroughConsultationClient() {
                                 className="bg-[#F8FBFA] rounded-[40px] p-6 lg:p-10 border border-[#eee] shadow-xl shadow-black/[0.02]"
                             >
                                 <div className="text-center mb-8">
-                                    <h2 className="text-2xl lg:text-3xl font-black text-zlendo-grey-dark mb-3">Get a Free Project Consultation{isIndiaSite && <span className="sr-only"> (India)</span>}</h2>
+                                    <h2 className="text-2xl lg:text-3xl font-black text-zlendo-grey-dark mb-3">Get a Free Project Consultation</h2>
                                     <p className="text-zlendo-grey-medium font-medium">Share your project requirements and receive a customized consultation.</p>
                                 </div>
 
