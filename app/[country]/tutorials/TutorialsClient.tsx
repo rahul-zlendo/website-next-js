@@ -96,7 +96,7 @@ export default function TutorialsClient({ cms }: { cms: any }) {
                                 className="text-[28px] md:text-[42px] lg:text-[56px] font-black text-zlendo-teal mb-4"
                             >
                                 {cms?.heroTitleHighlight || "Tutorials"}
-                                {isIndiaSite && <span className="sr-only"> Videos</span>}
+                                
                             </motion.h1>
                             <motion.p
                                 initial={{ opacity: 0, y: 20 }}
