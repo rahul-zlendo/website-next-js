@@ -106,7 +106,7 @@ export default function ComparePageClient({ cms, slug, defaults, signupUrl, hubP
           </span>
           <h1 className="text-[28px] md:text-[42px] lg:text-[56px] font-black font-nunito leading-[1.1] md:leading-[1.05] mb-5 tracking-tight md:tracking-tighter">
             {heroTitle}
-            {isIndia && <span className="sr-only"> (India)</span>}
+            
           </h1>
           {heroSubtitle && (
             <p className="text-base md:text-lg text-gray-300 font-bold max-w-2xl mx-auto mb-8 leading-relaxed opacity-90">{heroSubtitle}</p>
@@ -127,7 +127,6 @@ export default function ComparePageClient({ cms, slug, defaults, signupUrl, hubP
             <div className="max-w-5xl mx-auto">
               <h2 className="text-3xl md:text-5xl font-black font-nunito text-center mb-10 text-zlendo-grey-dark">
                 Quick Overview
-                <span className="sr-only"> - Zlendo Realty vs {competitorName} {isIndia ? '(India)' : ''}</span>
               </h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {/* Zlendo Card */}

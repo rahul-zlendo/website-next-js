@@ -289,7 +289,7 @@ export default function ViewAllTemplatesClient({ cms }: { cms: any }) {
                     >
                         {cms?.heroTitle || "All Design"}{' '}
                         <span className="text-zlendo-teal">{cms?.heroTitleHighlight || "Templates"}</span>
-                        {isIndiaSite && <span className="sr-only"> Gallery</span>}
+                        
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}

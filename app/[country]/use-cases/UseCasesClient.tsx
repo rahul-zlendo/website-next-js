@@ -252,7 +252,7 @@ export default function UseCasesPage() {
                 {/* FAQ Block */}
                 <section className="py-16 bg-white">
                     <div className="container-custom px-6 max-w-3xl mx-auto">
-                        <h2 className="text-3xl font-black text-center text-zlendo-grey-dark mb-8">Frequently Asked Questions{isIndiaSite && <span className="sr-only"> Local</span>}</h2>
+                        <h2 className="text-3xl font-black text-center text-zlendo-grey-dark mb-8">Frequently Asked Questions</h2>
                         <FaqAccordion faqs={faqs} />
                     </div>
                 </section>

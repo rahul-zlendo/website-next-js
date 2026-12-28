@@ -246,7 +246,7 @@ export default function ProductPage() {
 
                                 <h2 className="text-3xl md:text-4xl font-black font-nunito text-zlendo-grey-dark mb-4 group-hover:text-zlendo-teal transition-colors">
                                     Upload your floor plan
-                                {isIndiaSite && <span className="sr-only"> (India)</span>}</h2>
+                                </h2>
                                 <p className="text-lg text-slate-500 font-medium mb-8 max-w-lg">
                                     Drag & drop your 2D sketch, image, or CAD file here to instantly generate a 3D model.
                                 </p>
@@ -279,7 +279,7 @@ export default function ProductPage() {
                         <div className="order-1 lg:order-2">
                             <h2 className="text-4xl md:text-5xl font-black font-nunito mb-6">
                                 Master your design <br /> in minutes.
-                            {isIndiaSite && <span className="sr-only"> (India)</span>}</h2>
+                            </h2>
                             <p className="text-xl text-white/60 mb-10 leading-relaxed font-medium">
                                 Our intuitive interface makes complex tasks simple. Whether you are dragging walls or estimating costs, everything happens in real-time.
                             </p>
@@ -297,7 +297,7 @@ export default function ProductPage() {
             {/* 4. ZIG-ZAG STEPS */}
             <section className="py-12 lg:py-20 bg-white">
                 <div className="container-custom px-6 text-center max-w-3xl mx-auto mb-12">
-                    <h2 className="text-4xl font-black text-zlendo-grey-dark mb-4">How It Works{isIndiaSite && <span className="sr-only"> Local</span>}</h2>
+                    <h2 className="text-4xl font-black text-zlendo-grey-dark mb-4">How It Works</h2>
                     <p className="text-xl text-zlendo-grey-medium font-medium">Four simple steps to your dream result.</p>
                 </div>
 
@@ -355,7 +355,7 @@ export default function ProductPage() {
                 <div className="container-custom px-6">
                     <div className="flex justify-between items-end mb-8">
                         <div>
-                            <h2 className="text-3xl font-black text-zlendo-grey-dark mb-2">Popular Templates{isIndiaSite && <span className="sr-only"> (India)</span>}</h2>
+                            <h2 className="text-3xl font-black text-zlendo-grey-dark mb-2">Popular Templates</h2>
                             <p className="text-slate-500 font-medium">Get started quickly with pre-made designs</p>
                         </div>
                         <Link href={getPath('/template-detail')} className="text-zlendo-teal font-black hover:underline hidden md:block">View All</Link>
@@ -384,13 +384,13 @@ export default function ProductPage() {
             {/* 7. COMPARISON TABLE */}
             <section className="py-16 bg-slate-50">
                 <div className="container-custom px-6 max-w-5xl">
-                    <h2 className="text-3xl font-black text-center text-zlendo-grey-dark mb-10">Compare with others{isIndiaSite && <span className="sr-only"> (India)</span>}</h2>
+                    <h2 className="text-3xl font-black text-center text-zlendo-grey-dark mb-10">Compare with others</h2>
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr>
                                     <th className="p-4 border-b-2 border-slate-200 w-1/3">Features</th>
-                                    <th className="p-4 border-b-2 border-zlendo-teal text-zlendo-teal font-black text-xl text-center shadow-[0_4px_0_0_rgba(13,148,136,0.1)] bg-white rounded-t-xl">Zlendo Realty{isIndiaSite && <span className="sr-only"> Local</span>}</th>
+                                    <th className="p-4 border-b-2 border-zlendo-teal text-zlendo-teal font-black text-xl text-center shadow-[0_4px_0_0_rgba(13,148,136,0.1)] bg-white rounded-t-xl">Zlendo Realty</th>
                                     <th className="p-4 border-b-2 border-slate-200 text-slate-400 font-bold text-center">Typical CAD</th>
                                     <th className="p-4 border-b-2 border-slate-200 text-slate-400 font-bold text-center">Agencies</th>
                                 </tr>
@@ -419,7 +419,7 @@ export default function ProductPage() {
             {/* 8. FAQ */}
             <section className="py-16 bg-white">
                 <div className="container-custom px-6 max-w-3xl mx-auto">
-                    <h2 className="text-3xl font-black text-center text-zlendo-grey-dark mb-8">Frequently Asked Questions{isIndiaSite && <span className="sr-only"> Local</span>}</h2>
+                    <h2 className="text-3xl font-black text-center text-zlendo-grey-dark mb-8">Frequently Asked Questions</h2>
                     <div className="space-y-4">
                         {faqs.map((faq, i) => (
                             <div key={i} className="border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-300 transition-colors">
@@ -455,7 +455,7 @@ export default function ProductPage() {
                 <div className="container-custom px-6 text-center">
                     <div className="bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-[3rem] p-12 lg:p-20 shadow-2xl relative overflow-hidden">
                         <div className="relative z-10 max-w-2xl mx-auto">
-                            <h2 className="text-4xl lg:text-5xl font-black font-nunito mb-6">Start designing for free{isIndiaSite && <span className="sr-only"> (India)</span>}</h2>
+                            <h2 className="text-4xl lg:text-5xl font-black font-nunito mb-6">Start designing for free</h2>
                             <p className="text-xl text-white/80 font-medium mb-10">
                                 Join over 4 million users who are already designing their dream homes with Zlendo Realty.
                             </p>

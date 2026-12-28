@@ -109,7 +109,7 @@ export default function SegmentPageClient({ cms, slug, defaults, signupUrl }: Se
           <div className="max-w-5xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-black font-nunito text-center mb-10 text-zlendo-grey-dark">
               {painPointsTitle}
-              {isIndiaSite && <span className="sr-only"> (India)</span>}
+              
             </h2>
             <div className="grid md:grid-cols-3 gap-6">
               {painPoints.map((point, i) => (

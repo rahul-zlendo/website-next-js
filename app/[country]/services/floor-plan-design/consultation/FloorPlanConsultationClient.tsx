@@ -154,7 +154,7 @@ export default function FloorPlanConsultationClient() {
                                 <h1 className="text-3xl md:text-[44px] font-black text-zlendo-grey-dark leading-tight mb-6">
                                     Design Your Dream Home with{' '}
                                     <span className="text-zlendo-teal italic">Expert Floor Planning</span>
-                                {isIndiaSite && <span className="sr-only"> (India)</span>}</h1>
+                                </h1>
                                 <p className="text-lg text-zlendo-grey-medium font-medium mb-4 leading-relaxed">
                                     Get customized 2D &amp; 3D floor plans tailored to your plot, lifestyle, and family needs.
                                 </p>
@@ -188,7 +188,7 @@ export default function FloorPlanConsultationClient() {
                                 className="bg-[#F8FBFA] rounded-[40px] p-6 lg:p-10 border border-[#eee] shadow-xl shadow-black/[0.02]"
                             >
                                 <div className="text-center mb-8">
-                                    <h2 className="text-2xl lg:text-3xl font-black text-zlendo-grey-dark mb-3">Get Floor Plan Consultation{isIndiaSite && <span className="sr-only"> (India)</span>}</h2>
+                                    <h2 className="text-2xl lg:text-3xl font-black text-zlendo-grey-dark mb-3">Get Floor Plan Consultation</h2>
                                     <p className="text-zlendo-grey-medium font-medium">Fill the form to get a personalized floor planning consultation.</p>
                                 </div>
 
