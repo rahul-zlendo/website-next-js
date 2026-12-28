@@ -192,8 +192,8 @@ const TemplateGallery: React.FC<TemplateGalleryProps> = () => {
         <section className="container-custom mt-12 mb-10 px-4 text-center">
             <div className="max-w-4xl mx-auto mb-6 md:mb-10">
                 <h2 className="text-3xl md:text-[48px] font-black font-nunito text-zlendo-grey-dark mb-3 md:mb-4 leading-tight tracking-tighter">
-                    A wide range of home design <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00bf9a] to-emerald-600">ideas available!</span>
+                    Home design templates <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00bf9a] to-emerald-600">for every room</span>
                 </h2>
                 <p className="text-base md:text-lg text-zlendo-grey-medium font-bold opacity-70 mb-6 leading-relaxed max-w-3xl mx-auto">
                     Zlendo Realty provides thousands of ready-made design templates for living rooms, bedrooms, kitchens, and more — thoughtfully designed for modern Indian homes.
