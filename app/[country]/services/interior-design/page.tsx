@@ -14,10 +14,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const isGlobal = country === 'global';
     const cleanPath = isGlobal ? '/services/interior-design' : '/in/services/interior-design';
 
-    let title = 'Professional Interior Design Services for Homes & Offices | Zlendo Realty';
+    let title = 'Interior Design Services for Homes & Offices | Zlendo Realty';
   return createPageMetadata({
     title,
-        description: 'Looking for professional interior design services? We create stylish, functional, and customized interiors for homes, offices, and commercial spaces. Contact us today for a free consultation.',
+        description: 'Professional interior design services for homes, offices and commercial spaces: stylish, functional, customized interiors. Contact us for a free consultation.',
         path: cleanPath,
         keywords: [
             'Interior Design Services',

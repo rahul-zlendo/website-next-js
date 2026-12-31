@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     let title = 'Floor Plan Design Services for Homeowners | Zlendo Realty';
   return createPageMetadata({
     title,
-        description: 'Get customized 2D & 3D floor plan design services for your dream home. Zlendo Realty helps homeowners create smart, Vastu-friendly house layouts with expert guidance.',
+        description: 'Get customized 2D & 3D floor plan design services for your dream home. Zlendo Realty helps homeowners create smart, Vastu-friendly layouts with expert guidance.',
         path: cleanPath,
     });
 }

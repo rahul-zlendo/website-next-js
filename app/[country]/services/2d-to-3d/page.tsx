@@ -14,10 +14,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const isGlobal = country === 'global';
     const cleanPath = isGlobal ? '/services/2d-to-3d' : '/in/services/2d-to-3d';
 
-    let title = '2D to 3D Conversion Services | House & Office 3D Design | Zlendo Realty';
+    let title = '2D to 3D Conversion Services for Homes & Offices | Zlendo';
   return createPageMetadata({
     title,
-        description: 'Transform your 2D house & office plans into stunning 3D designs. Get realistic 3D visualization, interior rendering, and professional design conversion services for residential and commercial spaces.',
+        description: 'Turn 2D house and office plans into realistic 3D designs. Get professional 3D visualization and interior rendering for residential and commercial spaces.',
         path: cleanPath,
         keywords: [
             '2D to 3D conversion',
